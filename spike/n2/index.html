@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spike local do Visual Atlas N2 com conteúdo inteiramente sintético.">
+  <title>Visual Atlas — Spike N2</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">VA</span><div><strong>Visual Atlas</strong><small>Spike local · N2</small></div></div>
+    <div class="status" role="status">AMBIENTE DE TESTE · DADOS SINTÉTICOS</div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegação dos materiais">
+      <div class="sidebar-heading"><span>CATÁLOGO DE DEMONSTRAÇÃO</span><span id="count">10 itens</span></div>
+      <label class="search-label" for="search">Buscar material</label>
+      <input id="search" type="search" placeholder="Digite para filtrar…" autocomplete="off">
+      <nav id="material-nav" aria-label="Dez materiais"></nav>
+      <p class="sidebar-note">Os títulos e resumos desta demonstração são fictícios e não reproduzem documentos AIO.</p>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="toolbar">
+        <div class="breadcrumbs"><span>Visual Atlas</span><span aria-hidden="true">/</span><strong id="crumb">01 · Visão sintética</strong></div>
+        <div class="view-switch" role="group" aria-label="Nível de detalhe">
+          <button type="button" data-view="executive" aria-pressed="true">Executivo</button>
+          <button type="button" data-view="detailed" aria-pressed="false">Detalhado</button>
+        </div>
+      </div>
+      <article class="content" aria-live="polite">
+        <div class="eyebrow" id="eyebrow">MATERIAL 01 / 10</div>
+        <h1 id="title">Visão sintética de demonstração</h1>
+        <p class="lead" id="summary"></p>
+        <section class="info-panel">
+          <h2>Referência de demonstração</h2>
+          <dl><div><dt>Identificador sintético</dt><dd id="record-id">DEMO-001</dd></div><div><dt>Proveniência</dt><dd><span class="tag">SINTÉTICA</span> Fixture local, sem fonte externa</dd></div><div><dt>Estado</dt><dd id="state">Exemplo ilustrativo</dd></div></dl>
+        </section>
+        <section id="details" class="details" hidden>
+          <h2>Detalhes da fixture</h2>
+          <p id="detail-text"></p>
+          <p class="notice">Este spike valida navegação e apresentação. Não implementa identidade, autorização, persistência, conectores ou sincronização.</p>
+        </section>
+        <div class="pager">
+          <button type="button" id="previous">← Anterior</button>
+          <span id="position">01 / 10</span>
+          <button type="button" id="next">Próximo →</button>
+        </div>
+      </article>
+      <footer>Spike técnico isolado · sem integração · sem dados reais · sem deploy</footer>
+    </main>
+  </div>
+</body>
+</html>
