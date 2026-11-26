@@ -240,3 +240,20 @@ A inspeção da árvore de acessibilidade do Chromium identificou que os nomes a
 **Estados:** IMPLEMENTED — rótulos acessíveis localizados e runner ampliado; TESTED — 15 casos no HTML canônico revisado; VERIFIED — hashes locais e readback GitHub a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Limitações:** ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. A inspeção da árvore de acessibilidade foi realizada no Chromium, não em tecnologia assistiva. Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
+
+
+## Correção de histórico de seleção e regressão — 26/11/2026
+
+A revisão funcional encontrou um defeito: ao restaurar do histórico um estado em que a seleção havia sido limpa, `render()` selecionava automaticamente a primeira entidade visível. A condição foi corrigida para preservar `selected === null` e somente substituir uma seleção não nula quando ela deixa de pertencer ao contexto visível.
+
+**Arquivos atualizados:** `knowledge-map.js` (blob SHA `c25da43bde3d2494da232185e69d8d22028dbe34`) e `knowledge-map-android.html` (blob SHA `937ef659d81cad0288a58dd0db5b57b3f8429bd0`). O runner foi ampliado para 17 casos (blob SHA `971bd45fe891a799bdad1cb04781125c19658a34`).
+
+**Novos casos:**
+- NAV-HIST-001 — limpar seleção, voltar e avançar no histórico; o estado sem seleção deve ser preservado.
+- NAV-HIST-002 — selecionar novamente uma entidade após a limpeza.
+
+**Resultado da regressão:** 17 PASS / 0 FAIL / 0 erros de página / 0 requisições externas; código de saída 0. Runner versionado executado contra o HTML revisado; Git blob SHA-1 local recalculado `937ef659d81cad0288a58dd0db5b57b3f8429bd0`, idêntico ao blob do GitHub.
+
+**Estados:** IMPLEMENTED — correção do histórico e dois novos testes; TESTED — 17 casos no HTML canônico; VERIFIED — SHA local conferido e readback GitHub a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Limites:** ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. Protótipo sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
