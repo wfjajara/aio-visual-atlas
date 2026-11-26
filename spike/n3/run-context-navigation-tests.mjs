@@ -19,7 +19,8 @@ async function check(name, fn) {
   }
 }
 async function relation(label) {
-  const button = page.getByRole("button", { name: new RegExp(label) }).first();
+  // Restrict navigation to actual relation controls; SVG nodes may also expose role="button".
+  const button = page.locator(".relation-link").filter({ hasText: new RegExp(label) }).first();
   await button.waitFor({ state: "visible" });
   await button.click();
 }
