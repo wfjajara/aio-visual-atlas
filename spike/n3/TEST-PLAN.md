@@ -367,3 +367,17 @@ Durante a revisão estática do runner foi identificado que o arquivo usado por 
 **Estados:** IMPLEMENTED — sincronização CSS corrigida; VERIFIED — readback e comparação de conteúdo confirmados; TESTED — execução dinâmica dos 22 casos ainda PENDENTE; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Nota de qualidade:** a discrepância foi descoberta antes da execução integrada, evitando atribuir um eventual resultado negativo ao comportamento do protótipo sem antes alinhar os artefatos.
+
+
+## Verificação do ambiente local de emulação — 26/11/2026
+
+Foi confirmado neste executor que `/usr/bin/chromium` e Playwright para Python estão instalados. Uma fixture HTML mínima foi executada localmente para validar suporte da API de emulação:
+
+- `forced_colors="active"`: media query ativa; cores computadas de sistema aplicadas (fundo branco e borda preta no controle de teste).
+- `contrast="more"`: media query ativa; largura de borda de 2 px no controle de teste.
+
+**Interpretação:** TESTED — PASS apenas para a fixture mínima e suporte da API de emulação neste Chromium. Isto não é execução do protótipo Visual Atlas nem dos 22 casos do runner.
+
+**Bloqueio refinado:** o navegador e Playwright locais estão disponíveis, mas o executor não resolve `github.com`/hosts de conteúdo GitHub; portanto, os arquivos privados exatos da branch ainda não podem ser transferidos para esse ambiente. O navegador conectado também permanece indisponível sem contexto de origem. Não contornar com CI paga, sandbox/serviço externo, publicação, upgrade ou integração não autorizada.
+
+**Próxima ação:** obter uma via autorizada e sem custo adicional para disponibilizar localmente os quatro artefatos exatos (HTML autônomo, HTML separado, CSS, JS e runner), então executar os 22 casos. Até lá, manter TESTED do protótipo como PENDENTE.
