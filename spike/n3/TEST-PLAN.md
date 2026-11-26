@@ -183,3 +183,26 @@ Foi adicionado também o runner Python `spike/n3/run-context-navigation-tests.py
 **Próxima validação necessária:** executar o runner Python sobre o HTML exato recuperado da branch e conferir seu SHA-1 de blob antes da execução. Manter os resultados exploratórios separados dos resultados do artefato canônico.
 
 **Estado de maturidade:** não promover N3. Sem fixture Inferida com proveniência; sem teste em Android físico, Safari/iOS, leitor de tela, integração, backend ou Source Systems.
+
+
+## Reexecução ampliada — 26/11/2026
+
+**Ambiente:** Python Playwright disponível no executor local; Chromium do sistema; HTML autônomo montado com `page.set_content`. Viewports testados: 320, 360, 390, 600, 768, 1024 e 1440 px.
+
+**Resultado acumulado desta rodada ampliada:** 14 PASS / 0 FAIL / 0 erros de página / 0 requisições externas.
+
+Além dos oito cenários NAV-DYN-001–008 já registrados, foram exercitados:
+- NAV-EXT-001 — ativação de nó pela barra de espaço: PASS.
+- NAV-EXT-002 — limpar seleção e atualizar `aria-pressed`: PASS.
+- NAV-EXT-003 — botão “Voltar ao Global”: PASS.
+- NAV-EXT-004 — redefinir filtros e contexto: PASS.
+- NAV-EXT-005 — sete larguras de viewport sem overflow horizontal global: PASS.
+- NAV-EXT-006 — nenhuma requisição externa: PASS.
+
+**Identidade do artefato:** o HTML montado a partir do arquivo disponibilizado no ambiente continua com Git blob SHA-1 `742b53e282d2d9665c6d7ca023b5ae109882d94f`, diferente do blob canônico atual na branch `397944a3f680c3205d84408d9792831174c4f412`. Portanto, os 14 PASS representam teste dinâmico repetido e ampliado da cópia local do protótipo; não certificam o byte exato do HTML remoto da branch.
+
+O runner Python versionado foi ampliado de oito para 14 casos e inclui captura de requisições externas. Seu código foi atualizado, mas ainda não foi executado como arquivo independente a partir do repositório. É necessária a repetição com o artefato byte a byte idêntico ao blob remoto para fechar essa lacuna.
+
+**Próximos passos técnicos sem nova aprovação dentro do escopo já aprovado:** resolver a transferência íntegra do blob da branch para o executor; executar o runner versionado sobre esse arquivo e conferir o Git blob SHA-1 antes/depois; depois, realizar testes de compatibilidade em Android físico e tecnologias assistivas, se houver ambiente acessível sem custos. Não criar fixtures Inferidas sem fonte documental.
+
+**Estado:** runner ampliado IMPLEMENTADO; 14 testes na cópia local TESTED; código e plano aguardam readback final; N3 continua NÃO PROMOVIDO. Sem Actions/CI, instalações adicionais, custos, merge, deploy ou alterações no Base44 principal.
