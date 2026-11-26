@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091321">
+<title>Visual Atlas — Protótipo N3 demonstrativo</title>
+<style>
+:root{color-scheme:dark;--bg:#091321;--panel:#101e31;--panel2:#152842;--line:#29415f;--ink:#edf5ff;--muted:#a9bad0;--cyan:#58d9e8;--blue:#2e83bb;--gold:#e9c878;--green:#75d4ad;--red:#e89a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#182644 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button,select,input{color:var(--ink);background:#0c192a;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+button{cursor:pointer}button:hover{border-color:var(--cyan)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{padding:22px clamp(16px,4vw,42px) 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:12px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.brand strong{color:var(--ink)}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:760px;margin:0}
+.wrap{max-width:1440px;margin:auto;padding:22px clamp(14px,3vw,36px) 42px}
+.notice{border:1px solid #6d5931;background:#302817;color:#f3dda6;padding:12px 14px;border-radius:14px;margin-bottom:18px;font-size:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+.toolbar label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toolbar input{min-width:210px}.toolbar select{min-width:165px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:16px;align-items:stretch}
+.panel{background:linear-gradient(145deg,rgba(18,34,55,.98),rgba(13,25,42,.98));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.panel-head h2{font-size:15px;margin:0}.hint{font-size:12px;color:var(--muted)}
+.graph{min-height:530px;position:relative;padding:12px;background-image:radial-gradient(#2b4561 1px,transparent 1px);background-size:22px 22px}
+svg{width:100%;height:510px;display:block;overflow:visible}
+.edge{stroke:#496786;stroke-width:2;opacity:.8}.edge.inferred{stroke:var(--gold);stroke-dasharray:6 6}.edge-label{fill:#b6c9dd;font-size:11px}
+.node{cursor:pointer}.node rect{fill:#152b44;stroke:#3a5b7e;stroke-width:1.5;rx:13}.node text{fill:#f1f7ff;font-size:13px;font-weight:650;pointer-events:none}.node .kind{fill:#9db5ce;font-size:10px;font-weight:500}.node.selected rect{stroke:var(--cyan);stroke-width:3}.node.inferred rect{stroke:var(--gold);stroke-dasharray:5 4}.node:focus rect{stroke:var(--cyan);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--green)}.dot.gold{background:var(--gold)}
+.details{padding:18px;min-height:530px}.details h2{font-size:19px;margin:8px 0}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--cyan);font-weight:800;text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:11px;color:var(--muted);margin:3px 4px 3px 0}.pill.ok{color:#a9f0d0;border-color:#397b65}.pill.warn{color:#f4dc9e;border-color:#816b38}
+.detail-section{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}.detail-section h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 7px}
+.detail-section p,.detail-section li{font-size:13px;color:#d4e0ee}.detail-section ul{padding-left:18px;margin:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.primary{background:#16435a;border-color:#267b91}
+.empty{padding:38px 18px;text-align:center;color:var(--muted)}
+.footer{margin-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.details{min-height:unset}.graph{min-height:420px}svg{height:420px}}
+@media(max-width:560px){header{display:block}.toolbar{align-items:stretch}.toolbar label{width:100%;justify-content:space-between}.toolbar input,.toolbar select{width:65%}.graph{padding:4px;min-height:380px}svg{height:380px}.panel-head{align-items:flex-start;flex-direction:column}.footer{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">AIO DIGITAL OFFICE <strong>/ VISUAL ATLAS</strong></div>
+    <h1>Mapa de Conhecimento</h1>
+    <p class="sub">Protótipo de exploração de entidades, relações e contexto — etapa demonstrativa das capacidades N3.</p>
+  </div>
+  <span class="pill warn">N3 · DEMONSTRAÇÃO LOCAL</span>
+</header>
+<main class="wrap">
+  <div class="notice"><strong>DADOS DEMONSTRATIVOS · NÃO CONECTADO.</strong> Este protótipo usa somente dados sintéticos e referências documentais declaradas. Não consulta Notion, Box, GitHub ou sistemas de origem; não comprova implementação N3 no aplicativo principal.</div>
+  <div class="toolbar" aria-label="Filtros do mapa">
+    <label>Contexto
+      <select id="context">
+        <option value="global">Global — AIO Digital Office</option>
+        <option value="project">Projeto — Visual Atlas</option>
+        <option value="module">Módulo — sem fixture disponível</option>
+      </select>
+    </label>
+    <label>Tipo
+      <select id="typeFilter">
+        <option value="all">Todos os tipos</option>
+        <option value="organization">Organização</option>
+        <option value="capability">Capacidade</option>
+        <option value="project">Projeto / instância</option>
+        <option value="decision">Decisão</option>
+        <option value="source">Fonte documental</option>
+      </select>
+    </label>
+    <label>Buscar
+      <input id="search" type="search" placeholder="Nome, ID ou descrição…" autocomplete="off">
+    </label>
+    <button id="reset" type="button">Limpar filtros</button>
+  </div>
+  <div class="layout">
+    <section class="panel" aria-labelledby="mapTitle">
+      <div class="panel-head"><h2 id="mapTitle">Relações do conhecimento</h2><span class="hint" id="count">—</span></div>
+      <div class="graph" id="graphWrap">
+        <svg id="graph" viewBox="0 0 760 510" role="img" aria-label="Mapa demonstrativo de entidades e relações"></svg>
+      </div>
+      <div class="legend"><span><i class="dot"></i>Registro/decisão confirmado</span><span><i class="dot gold"></i>Relação inferida/hipótese</span><span>Selecione um nó para ver proveniência</span></div>
+    </section>
+    <aside class="panel details" aria-live="polite" id="details">
+      <div class="eyebrow">Detalhes da entidade</div>
+      <h2 id="detailTitle">AIO Digital Office</h2>
+      <div id="detailBadges"></div>
+      <div class="detail-section"><h3>Descrição</h3><p id="detailDescription"></p></div>
+      <div class="detail-section"><h3>Relações visíveis</h3><ul id="detailRelations"></ul></div>
+      <div class="detail-section"><h3>Proveniência</h3><p id="detailSource"></p></div>
+      <div class="detail-section"><h3>Limite de interpretação</h3><p id="detailLimit"></p></div>
+      <div class="actions"><button class="primary" id="backGlobal" type="button">Voltar ao Global</button><button id="clearSelection" type="button">Limpar seleção</button></div>
+    </aside>
+  </div>
+  <div class="footer"><span>Visual Atlas · protótipo N3 demonstrativo · sem backend, persistência ou integrações</span><span>Fonte de direção: AIO-DO-VISUAL-ATLAS-EVOLUTION-001 · 25/11/2026</span></div>
+</main>
+<script>
+const entities = [
+ {id:"ORG-AIO-001",name:"AIO Digital Office",type:"organization",scope:"global",x:330,y:28,w:190,h:70,confirmation:"confirmed",state:"Estrutura institucional declarada",description:"Ecossistema institucional no qual a capacidade transversal de Inteligência Visual e Navegação está posicionada.",source:"Fonte canônica do Visual Atlas; decisão AIO-DO-ADR-ATLAS-001 e hierarquia AIO-DO-ATLAS-HIERARCHY-001.",limit:"O nó representa posicionamento documental. Não descreve o estado de execução de todos os componentes do ecossistema."},
+ {id:"CAP-ATLAS-001",name:"Inteligência Visual e Navegação",type:"capability",scope:"global",x:45,y:170,w:210,h:76,confirmation:"confirmed",state:"Capacidade transversal aprovada",description:"Capacidade compartilhada de visualização, navegação e contextualização do conhecimento documental do AIO Digital Office.",source:"AIO-DO-ADR-ATLAS-001; AIO-DO-ATLAS-HIERARCHY-001, 25/11/2026.",limit:"Capacidade arquitetural transversal; não é módulo M15, produto autônomo, autoridade ou orquestrador."},
+ {id:"PRJ-VAT-001",name:"AIO Digital Office — Visual Atlas",type:"project",scope:"project",x:320,y:170,w:205,h:76,confirmation:"confirmed",state:"Instância documental identificada",description:"Instância concreta desta frente: dez materiais oficiais, fontes canônicas, evidências, estados e navegação.",source:"Página canônica AIO Digital Office — Atlas Visual do Projeto — Escopo e Registro v1.0; hierarquia AIO-DO-ATLAS-HIERARCHY-001.",limit:"A presença da instância documental não comprova integração dinâmica, runtime ou sincronização com fontes."},
+ {id:"DEC-N3-KM-001",name:"Mapa de Conhecimento",type:"capability",scope:"project",x:55,y:340,w:190,h:70,confirmation:"confirmed",state:"Direção N3 aprovada",description:"Representar entidades, conceitos, capacidades, módulos, projetos, ferramentas, documentos, decisões e relações, distinguindo vínculos confirmados de inferidos.",source:"AIO-DO-VISUAL-ATLAS-EVOLUTION-001, 25/11/2026.",limit:"Aprovação como direção de produto não significa capacidade implementada ou testada."},
+ {id:"DEC-N3-NAV-001",name:"Navegação Inteligente por Contexto",type:"capability",scope:"project",x:300,y:340,w:230,h:70,confirmation:"confirmed",state:"Direção N3 aprovada",description:"Adaptar descoberta e navegação ao contexto autorizado — escritório, projeto, módulo, assunto, entidade ou documento.",source:"AIO-DO-VISUAL-ATLAS-EVOLUTION-001, 25/11/2026.",limit:"A fixture demonstra seleção contextual local. Não aplica autorização real nem lê fontes externas."},
+ {id:"SRC-NOTION-ATLAS",name:"Fonte canônica do Visual Atlas",type:"source",scope:"project",x:575,y:340,w:165,h:70,confirmation:"confirmed",state:"Referência documental declarada",description:"Registro canônico documental que define escopo, catálogo, hierarquia, decisões e evolução do Visual Atlas.",source:"Página canônica no Notion: AIO Digital Office — Atlas Visual do Projeto — Escopo e Registro v1.0.",limit:"O protótipo não consulta a página nem verifica atualizações; a referência é estática e foi inserida para demonstração."}
+];
+const relations = [
+ {from:"ORG-AIO-001",to:"CAP-ATLAS-001",label:"contém capacidade transversal",status:"confirmed",source:"AIO-DO-ADR-ATLAS-001"},
+ {from:"CAP-ATLAS-001",to:"PRJ-VAT-001",label:"instanciada nesta frente",status:"confirmed",source:"AIO-DO-ATLAS-HIERARCHY-001"},
+ {from:"PRJ-VAT-001",to:"DEC-N3-KM-001",label:"direção de evolução",status:"confirmed",source:"AIO-DO-VISUAL-ATLAS-EVOLUTION-001"},
+ {from:"PRJ-VAT-001",to:"DEC-N3-NAV-001",label:"direção de evolução",status:"confirmed",source:"AIO-DO-VISUAL-ATLAS-EVOLUTION-001"},
+ {from:"PRJ-VAT-001",to:"SRC-NOTION-ATLAS",label:"documentado por",status:"confirmed",source:"Fonte canônica do Visual Atlas"}
+];
+const $=id=>document.getElementById(id);
+let selected="ORG-AIO-001";
+let visible=[];
+const byId=id=>entities.find(e=>e.id===id);
+function allowed(e){const ctx=$("context").value;const type=$("typeFilter").value;const q=$("search").value.trim().toLowerCase();if(ctx==="module")return false;if(ctx==="project"&&e.scope!=="project")return false;if(type!=="all"&&e.type!==type)return false;return !q||[e.id,e.name,e.description,e.state].join(" ").toLowerCase().includes(q)}
+function render(){
+ visible=entities.filter(allowed);$("count").textContent=visible.length+" entidades demonstrativas";
+ const svg=$("graph");svg.replaceChildren();
+ const ns="http://www.w3.org/2000/svg";
+ const add=(tag,attrs,parent=svg,text)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;parent.appendChild(n);return n};
+ const shown=new Set(visible.map(e=>e.id));
+ relations.filter(r=>shown.has(r.from)&&shown.has(r.to)).forEach(r=>{const a=byId(r.from),b=byId(r.to);const x1=a.x+a.w/2,y1=a.y+a.h,x2=b.x+b.w/2,y2=b.y;add("path",{d:`M ${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}`,class:"edge"+(r.status==="inferred"?" inferred":"")});add("text",{x:(x1+x2)/2+7,y:(y1+y2)/2,class:"edge-label"},svg,r.label)});
+ visible.forEach(e=>{const g=add("g",{class:"node"+(e.id===selected?" selected":"")+(e.confirmation!=="confirmed"?" inferred":""),tabindex:"0",role:"button","aria-label":e.name+" — abrir detalhes"});add("rect",{x:e.x,y:e.y,width:e.w,height:e.h},g);add("text",{x:e.x+12,y:e.y+27},g,e.name.length>25?e.name.slice(0,24)+"…":e.name);add("text",{x:e.x+12,y:e.y+49,class:"kind"},g,e.type.toUpperCase()+" · "+e.id);g.addEventListener("click",()=>select(e.id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(e.id)}})});
+ if(!visible.length){add("text",{x:380,y:235,"text-anchor":"middle",fill:"#a9bad0","font-size":"15"},svg,$("context").value==="module"?"Nenhuma fixture de módulo neste incremento.":"Nenhuma entidade corresponde aos filtros.");}
+ if(!shown.has(selected))selected=visible[0]?.id||null;
+ renderDetails();
+}
+function select(id){selected=id;render()}
+function renderDetails(){
+ const e=byId(selected);if(!e){$("detailTitle").textContent="Nenhuma entidade selecionada";$("detailBadges").replaceChildren();$("detailDescription").textContent="Ajuste os filtros para explorar os dados demonstrativos.";$("detailRelations").replaceChildren();$("detailSource").textContent="Não há entidade selecionada.";$("detailLimit").textContent="Dados sintéticos; nenhuma fonte externa foi consultada.";return}
+ $("detailTitle").textContent=e.name;$("detailDescription").textContent=e.description;$("detailSource").textContent=e.source;$("detailLimit").textContent=e.limit;
+ $("detailBadges").innerHTML=`<span class="pill ok">${e.confirmation==="confirmed"?"REGISTRO/DECISÃO CONFIRMADO":"INFERIDO / HIPÓTESE"}</span><span class="pill">${e.type}</span><span class="pill">${e.state}</span><span class="pill">${e.id}</span>`;
+ const list=$("detailRelations");list.replaceChildren();const connected=relations.filter(r=>r.from===e.id||r.to===e.id);if(!connected.length){const li=document.createElement("li");li.textContent="Nenhuma relação nesta visualização.";list.appendChild(li)}else connected.forEach(r=>{const other=byId(r.from===e.id?r.to:r.from);if(!other)return;const li=document.createElement("li");li.textContent=(r.from===e.id?"→ ":"← ")+r.label+": "+other.name+" ["+r.status.toUpperCase()+"]";list.appendChild(li)});
+}
+$("context").addEventListener("change",()=>{if($("context").value==="global")selected="ORG-AIO-001";else if($("context").value==="project")selected="PRJ-VAT-001";render()});
+$("typeFilter").addEventListener("change",render);$("search").addEventListener("input",render);
+$("reset").addEventListener("click",()=>{$("context").value="global";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render()});
+$("backGlobal").addEventListener("click",()=>{$("context").value="global";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render()});
+$("clearSelection").addEventListener("click",()=>{selected=null;renderDetails();document.querySelectorAll(".node").forEach(n=>n.classList.remove("selected"))});
+render();
+</script>
+</body>
+</html>
