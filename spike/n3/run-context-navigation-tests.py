@@ -170,6 +170,32 @@ async def main() -> int:
             await page.locator(".node").filter(has_text="AIO Digital Office").first.click()
             assert await page.locator("#detailTitle").inner_text() == "AIO Digital Office"
 
+        async def t18():
+            await page.keyboard.press("Tab")
+            focus = await page.evaluate("""() => ({
+                className: document.activeElement.className,
+                outline: getComputedStyle(document.activeElement).outlineStyle,
+                width: getComputedStyle(document.activeElement).outlineWidth
+            })""")
+            assert "skip-link" in focus["className"] and focus["outline"] == "solid" and focus["width"] == "2px", focus
+            await page.locator(".relation-link").first.focus()
+            relation_focus = await page.evaluate("""() => ({
+                outline: getComputedStyle(document.activeElement).outlineStyle,
+                width: getComputedStyle(document.activeElement).outlineWidth
+            })""")
+            assert relation_focus == {"outline": "solid", "width": "2px"}, relation_focus
+            snapshot = await page.locator("body").aria_snapshot()
+            for marker in ['combobox "Contexto"', 'combobox "Tipo"', 'searchbox "Buscar"', 'navigation "Histórico de navegação"', 'button "AIO Digital Office — abrir detalhes"']:
+                assert marker in snapshot, marker
+
+        async def t19():
+            controls = await page.locator("button:visible, select:visible, input:visible, .node").evaluate_all("""els => els.map(e => {
+                const r = e.getBoundingClientRect();
+                return {tag:e.tagName, id:e.id || e.getAttribute('aria-label') || '', width:r.width, height:r.height};
+            })""")
+            small = [c for c in controls if c["width"] < 44 or c["height"] < 44]
+            assert not small, small
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -188,6 +214,8 @@ async def main() -> int:
             ("NAV-A11Y-001: rótulo acessível em português com vínculo e classificação", t15),
             ("NAV-HIST-001: histórico preserva seleção limpa", t16),
             ("NAV-HIST-002: seleção pode ser retomada após limpar", t17),
+            ("NAV-A11Y-002: árvore acessível e foco visível", t18),
+            ("NAV-A11Y-003: alvos interativos com pelo menos 44 px", t19),
         ]
         for name, action in tests:
             await check(name, action)
