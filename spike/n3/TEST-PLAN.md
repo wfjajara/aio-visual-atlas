@@ -430,3 +430,19 @@ A V4 cria worktree separado, preserva as pastas V1–V3 e o repositório origina
 - N3: NÃO PROMOVIDO.
 
 Os 15 casos adicionais não serão considerados aprovados por equivalência presumida. O resultado completo só será registrado após execução real e inspeção do resumo, erros de página e requisições externas.
+
+
+## Correção dos alvos de toque dos links de navegação — 26/11/2026
+
+A revisão estática identificou uma lacuna na cobertura de NAV-A11Y-003/NAV-ACCESS-003: os seletores mediam botões, campos, seletores e nós SVG, mas não os links HTML. O protótipo possui dois links de navegação — “Pular para o conteúdo” e “Voltar aos dez materiais” — cujo CSS anterior não garantia altura mínima de 44 px.
+
+**Correção implementada na branch isolada:**
+- `.skip-link` agora usa `inline-flex`, alinhamento central e `min-height: 44px`, inclusive quando recebe foco.
+- `.back-link` agora usa `inline-flex`, alinhamento central e `min-height: 44px`.
+- HTML autônomo atualizado com as mesmas regras do CSS separado.
+- NAV-A11Y-003 e NAV-ACCESS-003 agora incluem `a:visible` na medição de alvos, abrangendo os links de salto e retorno.
+- O total da suíte permanece em 23 casos; nenhum teste foi removido.
+
+**Limite:** alteração IMPLEMENTED no repositório; os testes dinâmicos continuam pendentes até execução do runner sobre os ativos exatos. A inspeção estática desta correção não equivale a teste de browser.
+
+**Estados:** APPROVED — dentro do escopo de revisão/correção da branch isolada; IMPLEMENTED — CSS, HTML autônomo e runner atualizados; TESTED — PENDENTE de execução dinâmica; VERIFIED — readback dos três ativos e comparação HTML/CSS/runner pendentes nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
