@@ -310,3 +310,26 @@ A folha de estilos recebeu regras para `prefers-contrast: more` e `forced-colors
 **Estados:** IMPLEMENTED — regras CSS de contraste; TESTED — emulação isolada das duas media features; VERIFIED — readback GitHub do CSS; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Próximo passo:** integrar as regras ao protótipo completo no executor Chromium e validar visualmente/funcionalmente em forced-colors e prefers-contrast, caso o ambiente permita sem custo. Manter testes físicos e tecnologia assistiva como limitações explícitas.
+
+## Revisão integrada de consistência dos ativos — 26/11/2026
+
+**Escopo:** inspeção cruzada, somente leitura, dos ativos modulares recuperados diretamente da branch atual.
+
+**Blobs verificados por fetch:**
+- HTML `knowledge-map.html`: `f00e18a3cc96e3e093886856da95e88bce9d28a2`
+- JavaScript `knowledge-map.js`: `c25da43bde3d2494da232185e69d8d22028dbe34`
+- CSS `knowledge-map.css`: `a28349fc504fa8aa7386a89884eff5416591b1bd`
+- Runner Python: `8f603ab8d7acca87c367689b549b6f46b5b30f10`
+
+**Verificações estáticas cruzadas:**
+- HTML referencia os arquivos CSS e JavaScript separados: PASS.
+- Todos os IDs usados por `getElementById` no JS existem no HTML: PASS.
+- IDs duplicados no HTML: nenhum.
+- CSS contém regras de `forced-colors`, `prefers-contrast`, `prefers-reduced-motion` e layout móvel do mapa: PASS.
+- Runner versionado contém 20 identificadores de casos distintos (NAV-DYN-001–008, NAV-EXT-001–006 e NAV-A11Y/HIST/BUILD adicionais): PASS.
+
+**Limite desta rodada:** tentativa de transferência direta dos ativos para executor local falhou por indisponibilidade de resolução DNS para `raw.githubusercontent.com`. O navegador conectado também não está disponível nesta sessão. Portanto, esta rodada é inspeção estática cruzada dos conteúdos obtidos pelo GitHub MCP; não é execução do runner, não é teste dinâmico integrado e não substitui a rodada anterior de 20 PASS relatada no registro histórico.
+
+**Estados:** IMPLEMENTED — suporte CSS de contraste já incorporado; TESTED — verificações estáticas cruzadas PASS; VERIFIED — blob SHAs obtidos diretamente da branch e consistência entre HTML/JS/CSS conferida; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Próxima ação:** quando um executor com acesso aos arquivos exatos estiver disponível, executar o runner versionado e os testes integrados de contraste sobre o protótipo completo. Não usar CI paga, serviço externo, upgrade ou publicar o protótipo para contornar o bloqueio.
