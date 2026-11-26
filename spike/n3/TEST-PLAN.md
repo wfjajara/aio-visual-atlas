@@ -349,3 +349,21 @@ O runner Playwright foi ampliado de 20 para 22 casos, adicionando:
 **Bloqueio de execução:** os impedimentos anteriores de DNS no executor local e ausência de contexto de navegador conectado permanecem. Não usar CI paga, hospedagem pública, serviço pago, upgrade ou integração para contornar o bloqueio.
 
 **Próximo passo:** recuperar os ativos da branch em executor Chromium/Playwright autorizado, executar o runner completo e registrar o resultado real por caso. Se a emulação não for suportada pela versão instalada do Playwright/Chromium, registrar BLOCKED/UNSUPPORTED, sem converter em PASS.
+
+
+## Correção de sincronização do HTML autônomo — 26/11/2026
+
+Durante a revisão estática do runner foi identificado que o arquivo usado por padrão na execução (`knowledge-map-android.html`) ainda não continha as duas media queries de contraste existentes no CSS separado. Assim, os novos testes NAV-ACCESS-001/002 seriam executados sobre uma versão autônoma desatualizada e poderiam falhar por divergência de ativos, não pelo comportamento do CSS atual.
+
+**Correção:** as regras completas `@media (prefers-contrast: more)` e `@media (forced-colors: active)` foram incorporadas ao bloco `<style>` do HTML autônomo, sem alterar o JavaScript.
+
+**Evidências após readback:**
+- HTML autônomo: commit `9ccc80a6b7d29f48f30c8996d2ba4ab68c5b3164`; blob SHA `f3c6eddf8533b1521bebc8178f5859bb15699502`.
+- CSS separado: blob SHA `a28349fc504fa8aa7386a89884eff5416591b1bd`.
+- JavaScript separado: blob SHA `c25da43bde3d2494da232185e69d8d22028dbe34`.
+- Verificação estática confirmou que o HTML autônomo contém ambas as media queries, que o sufixo de regras de contraste corresponde exatamente ao CSS separado e que o JavaScript incorporado contém o código atual do arquivo separado.
+- Runner permanece com 22 casos, incluindo NAV-ACCESS-001/002.
+
+**Estados:** IMPLEMENTED — sincronização CSS corrigida; VERIFIED — readback e comparação de conteúdo confirmados; TESTED — execução dinâmica dos 22 casos ainda PENDENTE; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Nota de qualidade:** a discrepância foi descoberta antes da execução integrada, evitando atribuir um eventual resultado negativo ao comportamento do protótipo sem antes alinhar os artefatos.
