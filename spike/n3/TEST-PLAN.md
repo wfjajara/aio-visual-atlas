@@ -206,3 +206,22 @@ O runner Python versionado foi ampliado de oito para 14 casos e inclui captura d
 **Próximos passos técnicos sem nova aprovação dentro do escopo já aprovado:** resolver a transferência íntegra do blob da branch para o executor; executar o runner versionado sobre esse arquivo e conferir o Git blob SHA-1 antes/depois; depois, realizar testes de compatibilidade em Android físico e tecnologias assistivas, se houver ambiente acessível sem custos. Não criar fixtures Inferidas sem fonte documental.
 
 **Estado:** runner ampliado IMPLEMENTADO; 14 testes na cópia local TESTED; código e plano aguardam readback final; N3 continua NÃO PROMOVIDO. Sem Actions/CI, instalações adicionais, custos, merge, deploy ou alterações no Base44 principal.
+
+
+## Execução canônica do runner versionado — 26/11/2026
+
+**Resultado:** 14 PASS / 0 FAIL / 0 erros de página / 0 requisições externas.
+
+**Identidade do HTML:** o arquivo de entrada foi recuperado pelo blob SHA `397944a3f680c3205d84408d9792831174c4f412`. O conteúdo foi gravado no executor e o Git blob SHA-1 foi recalculado localmente a partir dos bytes UTF-8; resultado idêntico: `397944a3f680c3205d84408d9792831174c4f412`. Assim, esta rodada elimina a divergência de identidade da rodada exploratória anterior.
+
+**Runner efetivamente executado:** `spike/n3/run-context-navigation-tests.py`, blob SHA `6775ed0142e2cdb97d49c3b11efc0741917fbd4f`, recuperado da branch e executado como arquivo Python independente contra o HTML canônico verificado. Código de saída 0.
+
+**Ambiente:** Python 3.13.5; Playwright Python 1.57.0; Chromium 144.0.7559.96; Debian GNU/Linux 13; viewport inicial 1440×1000. Testes de responsividade em 320, 360, 390, 600, 768, 1024 e 1440 px.
+
+**Cobertura:** NAV-DYN-001 a NAV-DYN-008 e NAV-EXT-001 a NAV-EXT-006. Inclui navegação por relações, transições Global/Projeto/Módulo, filtros, histórico, M01 e papel do AIO Hub, estados das relações, foco/teclado, mapa móvel, aria-pressed, retorno ao Global, redefinição de filtros, sete larguras e ausência de requisições externas.
+
+**Resultado por categoria:** todas as 14 verificações PASS; nenhum erro de página; nenhuma requisição externa observada.
+
+**Limites que permanecem:** validação em Chromium desktop/headless; não substitui teste em Android físico, Safari/iOS, leitor de tela ou auditoria WCAG completa. A fixture atual só contém relações Confirmadas; não se criou relação Inferida sem proveniência. Protótipo continua local, sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
+
+**Estados:** IMPLEMENTED — runner de 14 casos já versionado; TESTED — runner versionado executado contra HTML com SHA exato; VERIFIED — SHA recalculado e resultado/arquivos lidos; SYNCED — não declarado. N3 NÃO PROMOVIDO.
