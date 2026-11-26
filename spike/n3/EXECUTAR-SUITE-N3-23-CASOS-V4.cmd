@@ -37,6 +37,12 @@ if errorlevel 1 (
   echo ERRO: Python 3 nao esta disponivel pelo launcher py.
   goto :fail
 )
+py -3 -c "import sys; raise SystemExit(0 if sys.version_info >= (3,10) else 1)"
+if errorlevel 1 (
+  echo ERRO: esta suite requer Python 3.10 ou superior.
+  echo Nenhuma atualizacao ou instalacao global sera feita.
+  goto :fail
+)
 
 if exist "%TESTDIR%" (
   echo ERRO: a pasta V4 ja existe:
