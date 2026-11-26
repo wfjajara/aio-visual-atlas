@@ -29,11 +29,11 @@ function writeHash(){
 function renderNav(){
   const nav=$("material-nav");nav.replaceChildren();
   filtered.forEach(index=>{
-    const item=materials[index],button=document.createElement("button");
-    button.type="button";button.className="nav-item";button.setAttribute("aria-current",index===activeIndex?"page":"false");
+    const item=materials[index],button=document.createElement("a");
+    button.href="#material="+String(index+1).padStart(2,"0")+"&view="+view;button.className="nav-item";button.setAttribute("aria-current",index===activeIndex?"page":"false");
     const number=document.createElement("span");number.className="nav-number";number.textContent=String(index+1).padStart(2,"0");
     const name=document.createElement("span");name.className="nav-name";name.textContent=item.name;
-    button.append(number,name);button.addEventListener("click",()=>selectMaterial(index));nav.append(button);
+    button.append(number,name);nav.append(button);
   });
   $("count").textContent=filtered.length+(filtered.length===1?" item":" itens");
 }
@@ -61,4 +61,5 @@ $("previous").addEventListener("click",()=>move(-1));$("next").addEventListener(
 document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;render();writeHash();}));
 $("search").addEventListener("input",event=>applySearch(event.target.value));
 window.addEventListener("popstate",()=>{parseHash();filtered=materials.map((_,i)=>i);searchQuery="";$("search").value="";render();});
+window.addEventListener("hashchange",()=>{parseHash();filtered=materials.map((_,i)=>i);searchQuery="";$("search").value="";render();});
 parseHash();render();
