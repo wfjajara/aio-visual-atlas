@@ -3,7 +3,11 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const htmlPath = resolve(process.argv[2] ?? "spike/n3/knowledge-map-android.html");
-const browser = await chromium.launch({ headless: true });
+const executablePath = process.env.AIO_CHROMIUM_EXECUTABLE_PATH;
+const browser = await chromium.launch({
+  headless: true,
+  ...(executablePath ? { executablePath } : {})
+});
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const results = [];
 async function check(name, fn) {
