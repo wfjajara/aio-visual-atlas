@@ -274,3 +274,25 @@ Foram acrescentados dois testes automatizados ao runner:
 **Estados:** IMPLEMENTED — suíte ampliada para 19 casos; TESTED — 19 PASS no HTML canônico; VERIFIED — runner/HTML/JS recuperados e hashes conferidos; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Limites:** sem Android físico, Safari/iOS, leitor de tela real ou axe/pa11y (não instalados; nenhuma instalação adicional foi feita). Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
+
+
+## Validação da versão modular HTML/CSS/JS — 26/11/2026
+
+A versão separada foi alinhada com a versão autônoma: o histórico agora usa uma região `nav` nomeada, mantendo os mesmos controles e a mesma função de navegação.
+
+**Caso adicionado:** NAV-BUILD-001 — recupera os três arquivos separados da branch, confirma o landmark de navegação, monta HTML+CSS+JS localmente, abre o mapa, confirma as seis entidades iniciais e aciona uma relação contextual.
+
+**Resultado do runner versionado:** 20 PASS / 0 FAIL / 0 erros de página / 0 requisições externas; código de saída 0. O runner executou tanto a versão autônoma quanto a montagem modular com os ativos recuperados.
+
+**Identidade dos ativos modulares conferida localmente:**
+- `knowledge-map.html`: `f00e18a3cc96e3e093886856da95e88bce9d28a2`
+- `knowledge-map.css`: `76950fc6c6c7410125c39d2d9f415d115313b898`
+- `knowledge-map.js`: `c25da43bde3d2494da232185e69d8d22028dbe34`
+- HTML autônomo de referência: `937ef659d81cad0288a58dd0db5b57b3f8429bd0`
+- Runner atualizado: `8f603ab8d7acca87c367689b549b6f46b5b30f10`
+
+Os Git blob SHA-1 dos três ativos modulares foram recalculados localmente e coincidiram com os blobs retornados pelo GitHub.
+
+**Estados:** IMPLEMENTED — landmark semântico alinhado e teste modular adicionado; TESTED — 20 PASS no pacote autônomo e montagem modular; VERIFIED — identidade dos quatro ativos conferida e readback GitHub/Notion a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Limites:** montagem local via `page.set_content`; não comprova hospedagem, caminhos relativos em produção ou execução em servidor real. Ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
