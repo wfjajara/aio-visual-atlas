@@ -22,7 +22,27 @@
 #relations li{margin:5px 0;list-style:none}
 #relations{padding-left:0}
 
-
+@media (prefers-contrast: more){
+  :root{--line:#8aa1bd;--muted:#d4e0ee}
+  .panel,.notice,.back-link,.history-controls button,.relation-link,select,input,button{border-width:2px}
+  .muted,.brand small,.mobile-map-hint,footer{color:#d4e0ee}
+  .node rect{stroke-width:2.5}
+  .edge{stroke-width:3;opacity:1}
+}
+@media (forced-colors: active){
+  :root{color:CanvasText;background:Canvas;--line:CanvasText;--muted:CanvasText;--cyan:Highlight;--panel:Canvas}
+  body,.panel,.topbar,.history-controls button,.relation-link,select,input,button,.actions .primary{color:CanvasText;background:Canvas;border-color:ButtonText}
+  .notice{color:CanvasText;background:Canvas;border:2px solid ButtonText}
+  .back-link,.maturity,.pill,.relation-status{color:LinkText;border-color:ButtonText}
+  .brand-mark,.panel-heading,.detail-section,.legend,.history-controls{border-color:ButtonText}
+  .node rect{fill:Canvas;stroke:ButtonText}
+  .node text,.node .kind{fill:CanvasText}
+  .node.selected rect,.node:focus rect{stroke:Highlight;stroke-width:3}
+  .edge{stroke:CanvasText;opacity:1}
+  .dot.confirmed,.dot.inferred{background:CanvasText;outline:1px solid CanvasText}
+  .skip-link{color:Canvas;background:CanvasText;border:2px solid Highlight}
+  .relation-link:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid Highlight;outline-offset:3px}
+}
 </style>
 </head>
 <body>
