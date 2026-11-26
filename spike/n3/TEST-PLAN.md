@@ -296,3 +296,17 @@ Os Git blob SHA-1 dos três ativos modulares foram recalculados localmente e coi
 **Estados:** IMPLEMENTED — landmark semântico alinhado e teste modular adicionado; TESTED — 20 PASS no pacote autônomo e montagem modular; VERIFIED — identidade dos quatro ativos conferida e readback GitHub/Notion a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Limites:** montagem local via `page.set_content`; não comprova hospedagem, caminhos relativos em produção ou execução em servidor real. Ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
+
+## Suporte a alto contraste e cores forçadas — 26/11/2026
+
+A folha de estilos recebeu regras para `prefers-contrast: more` e `forced-colors: active`. O objetivo é reforçar bordas, legibilidade, foco e distinção dos elementos quando o sistema operacional/navegador solicita contraste ampliado ou substituição de cores.
+
+**Verificações isoladas realizadas:** Chromium headless com emulação de `forced_colors='active'` aplicou as cores de sistema aos controles e aos elementos SVG; emulação de `contrast='more'` aplicou borda de 2 px ao controle de verificação. Não foram observados erros na página mínima de teste.
+
+**Limite de evidência:** as verificações foram realizadas em fixture HTML mínima com as novas regras CSS, não no protótipo completo. Não equivalem a teste em Windows High Contrast Mode, Android, tecnologia assistiva, leitor de tela ou auditoria WCAG. Não declarar conformidade WCAG.
+
+**CSS:** `spike/n3/knowledge-map.css`, blob SHA `a28349fc504fa8aa7386a89884eff5416591b1bd`; commit `2457ad78ecb5f5ed51c3baa131ef1b04a3499f77`. Readback GitHub confirmou o blob e a presença das duas media queries.
+
+**Estados:** IMPLEMENTED — regras CSS de contraste; TESTED — emulação isolada das duas media features; VERIFIED — readback GitHub do CSS; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Próximo passo:** integrar as regras ao protótipo completo no executor Chromium e validar visualmente/funcionalmente em forced-colors e prefers-contrast, caso o ambiente permita sem custo. Manter testes físicos e tecnologia assistiva como limitações explícitas.
