@@ -223,6 +223,42 @@ async def main() -> int:
             assert await split_page.locator("#detailTitle").inner_text() == "Inteligência Visual e Navegação"
             await split_page.close()
 
+        async def t21():
+            forced_page = await browser.new_page(viewport={"width": 1280, "height": 900})
+            forced_page.on("pageerror", lambda error: page_errors.append(str(error)))
+            forced_page.on("request", lambda request: network_requests.append(request.url))
+            await forced_page.set_content(html, wait_until="domcontentloaded")
+            await forced_page.emulate_media(forced_colors="active")
+            state = await forced_page.evaluate("""() => ({
+                active: matchMedia("(forced-colors: active)").matches,
+                bodyBackground: getComputedStyle(document.body).backgroundColor,
+                bodyColor: getComputedStyle(document.body).color,
+                nodeFill: getComputedStyle(document.querySelector(".node rect")).fill,
+                nodeStroke: getComputedStyle(document.querySelector(".node rect")).stroke,
+                relationBorder: getComputedStyle(document.querySelector(".relation-link")).borderTopColor
+            })""")
+            assert state["active"], state
+            assert state["bodyBackground"] != "rgba(0, 0, 0, 0)", state
+            assert state["nodeFill"] != "none" and state["nodeStroke"] != "none", state
+            assert state["relationBorder"], state
+            await forced_page.close()
+
+        async def t22():
+            contrast_page = await browser.new_page(viewport={"width": 1280, "height": 900})
+            contrast_page.on("pageerror", lambda error: page_errors.append(str(error)))
+            contrast_page.on("request", lambda request: network_requests.append(request.url))
+            await contrast_page.set_content(html, wait_until="domcontentloaded")
+            await contrast_page.emulate_media(contrast="more")
+            state = await contrast_page.evaluate("""() => ({
+                active: matchMedia("(prefers-contrast: more)").matches,
+                relationBorderWidth: getComputedStyle(document.querySelector(".relation-link")).borderTopWidth,
+                nodeStrokeWidth: getComputedStyle(document.querySelector(".node rect")).strokeWidth
+            })""")
+            assert state["active"], state
+            assert state["relationBorderWidth"] == "2px", state
+            assert float(state["nodeStrokeWidth"]) >= 2.5, state
+            await contrast_page.close()
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -244,6 +280,8 @@ async def main() -> int:
             ("NAV-A11Y-002: árvore acessível e foco visível", t18),
             ("NAV-A11Y-003: alvos interativos com pelo menos 44 px", t19),
             ("NAV-BUILD-001: montagem e navegação da versão HTML/CSS/JS separada", t20),
+            ("NAV-ACCESS-001: protótipo completo em forced-colors", t21),
+            ("NAV-ACCESS-002: protótipo completo em prefers-contrast more", t22),
         ]
         for name, action in tests:
             await check(name, action)
