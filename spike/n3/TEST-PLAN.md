@@ -498,3 +498,42 @@ A revisão estática identificou uma lacuna na cobertura de NAV-A11Y-003/NAV-ACC
 Esta seção supersede as notas anteriores deste plano que marcavam a execução dos 23 casos como PENDENTE ou NAV-ACCESS-002 como FAIL. Os registros anteriores permanecem no histórico como diagnóstico da primeira execução e correção subsequente.
 
 **Próximo passo técnico:** consolidar a matriz de evidências e reconciliar os demais critérios de maturidade/promoção N3. Não realizar merge, promoção, publicação ou deploy sem a decisão institucional correspondente do CEO.
+
+## Matriz de reconciliação dos critérios de evolução N3 — 26/11/2026
+
+**Referência normativa:** AIO-DO-VISUAL-ATLAS-EVOLUTION-001, seção 5 (N3 — Atlas Inteligente) e seção 6 (regras de qualidade). Esta matriz avalia o N3 próprio do produto Visual Atlas; não altera a escala institucional de maturidade do AIO Digital Office.
+
+| Critério N3 | Evidência observada | Estado reconciliado | Lacuna / limite |
+|---|---|---|---|
+| Mapa de conhecimento com entidades e relações | Protótipo contém 6 entidades-base e catálogo dos 14 módulos; entidades têm ID, tipo, escopo, descrição, estado, fonte e limite interpretativo. Relações possuem origem, destino, rótulo, classificação e fonte. | IMPLEMENTED no protótipo; TESTED no escopo automatizado | Dados e relações são fixtures estáticas. Não há ingestão nem atualização dinâmica de fontes. A completude uniforme de evidência, data e versão por entidade/relação não foi demonstrada. |
+| Navegação contextual | Contextos Global, Projeto e Módulo; filtro, busca, seleção, navegação por relações, retorno ao Global e histórico de sessão. | IMPLEMENTED e TESTED no protótipo | Histórico é apenas da sessão e não persiste após fechar a página. Não há autorização real por identidade, escritório, projeto ou recurso. |
+| Separação entre confirmado e inferido | Modelo de relação contém status; interface distingue “Confirmada” e “Inferida” e possui estilos/legenda para ambas. | PARCIALMENTE IMPLEMENTED; cobertura parcial | As relações atuais da fixture estão classificadas como confirmadas. O runner verifica esse estado no contexto Projeto, mas não exercita uma relação inferida real. A semântica de inferência ainda não foi demonstrada ponta a ponta. |
+| Proveniência e limites de interpretação | Painel apresenta fonte e limite por entidade; relações carregam referência de fonte; aviso declara protótipo local sem conexões. | PARCIALMENTE IMPLEMENTED e TESTED no escopo estático | Fontes são rótulos textuais estáticos, não consultas nem links verificáveis para cada evidência. Frescor, validade, versão, fontes consultadas/não consultadas e autorização da fonte não são resolvidos dinamicamente. |
+| Qualidade de interação, responsividade e acessibilidade automatizada | 23 casos cobrem navegação, histórico, sete larguras, teclado, árvore acessível do navegador, foco, alvos de 44 px, forced-colors, prefers-contrast e build HTML/CSS/JS separado. | TESTED: 23/23 PASS reportados | Emulação Chromium/Playwright não substitui Android físico, Safari/iOS, leitor de tela real, testes com usuários nem auditoria WCAG completa. |
+| Isolamento local e ausência de chamadas externas | NAV-EXT-006 e execução final reportam zero requisições externas; HTML identifica explicitamente o protótipo como local/sem conexões. | TESTED no cenário local | Não demonstra segurança de conectores, backend, autenticação, persistência ou Source Systems; esses componentes não existem neste protótipo. |
+
+### Fronteira de escopo entre níveis
+
+- **N3:** escopo próprio é mapa de conhecimento + navegação contextual + relações classificadas e contextualizadas. A suíte automatizada aprovada valida interações locais específicas, não a completude de todas as regras de qualidade da evolução.
+- **N4:** Evidence Explorer, rastreabilidade sustentada por fontes/versões/validade e Dependency Intelligence. Não declarar implementado ou testado por esta suíte.
+- **N5:** integração governada e leitura autorizada de Source Systems, análise de impacto e atualização conforme contratos/políticas. Não implementado nem autorizado por este registro.
+- Backend, autenticação efetiva, persistência e integrações permanecem não implementados no protótipo. Não os apresentar como entregas concluídas; também não confundir a ausência desses componentes de níveis posteriores com falha dos 23 testes locais.
+
+### Conclusão técnica e recomendação
+
+1. **Gate automatizado:** APROVADO — 23/23 PASS, 0 FAIL, 0 erros de página e 0 requisições externas, conforme resultado local reportado pelo CEO.
+2. **Protótipo N3:** demonstrador local IMPLEMENTED; suíte automatizada TESTED; documentação do resultado VERIFIED por readback GitHub/Notion.
+3. **Critérios funcionais N3 completos:** PARCIALMENTE EVIDENCIADOS. A navegação contextual está demonstrada; o mapa usa fixtures estáticas; a classificação de relações inferidas e a proveniência completa ainda não foram exercitadas de ponta a ponta.
+4. **Recomendação técnica:** manter o estado como **“N3 — spike/demonstrador validado; promoção institucional pendente”**. Não recomendar promoção integral com base somente na suíte 23/23. A próxima validação técnica deve fechar a cobertura de relações inferidas e a rastreabilidade/proveniência das entidades e relações no escopo N3, sem conectar Source Systems nem introduzir backend.
+5. **Decisão reservada ao CEO:** promoção institucional, mudança de baseline, merge, publicação e deploy. Nenhuma dessas ações foi executada ou presumida.
+
+### Estados
+
+- **APPROVED:** direção N3 e limites de evolução, conforme AIO-DO-VISUAL-ATLAS-EVOLUTION-001.
+- **IMPLEMENTED:** demonstrador local e runner versionado na branch isolada.
+- **TESTED:** suíte automatizada 23/23 reportada pelo CEO; execução não foi repetida nesta reconciliação.
+- **VERIFIED:** plano e fontes consultados por readback GitHub; registro canônico Notion será confirmado por readback após esta inserção.
+- **SYNCED:** não declarado.
+- **PROMOÇÃO N3:** não realizada; aguarda decisão institucional do CEO.
+
+**Preservação:** esta matriz é aditiva e não altera os registros históricos da execução, o código do protótipo, branches, worktrees ou o repositório original.
