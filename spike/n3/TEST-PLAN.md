@@ -333,3 +333,19 @@ A folha de estilos recebeu regras para `prefers-contrast: more` e `forced-colors
 **Estados:** IMPLEMENTED — suporte CSS de contraste já incorporado; TESTED — verificações estáticas cruzadas PASS; VERIFIED — blob SHAs obtidos diretamente da branch e consistência entre HTML/JS/CSS conferida; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Próxima ação:** quando um executor com acesso aos arquivos exatos estiver disponível, executar o runner versionado e os testes integrados de contraste sobre o protótipo completo. Não usar CI paga, serviço externo, upgrade ou publicar o protótipo para contornar o bloqueio.
+
+
+## Testes integrados de contraste — 26/11/2026
+
+O runner Playwright foi ampliado de 20 para 22 casos, adicionando:
+
+- **NAV-ACCESS-001 — forced-colors:** abre o protótipo completo, emula `forced_colors="active"` e verifica a ativação da media query, cores de fundo/texto, preenchimento/contorno dos nós SVG e borda dos controles de relação.
+- **NAV-ACCESS-002 — prefers-contrast:** abre o protótipo completo, emula `contrast="more"` e verifica a ativação da media query, borda de 2 px nos controles de relação e reforço do contorno dos nós.
+
+**Runner atualizado:** `spike/n3/run-context-navigation-tests.py`; blob SHA `f6dd6ca9d702e98a19fcec70c9ca06286bec6438`; commit `804a0d768d83c7a5e1c548adf724a35e6136a893`.
+
+**Estado desta atualização:** IMPLEMENTED — dois casos de regressão adicionados ao runner versionado. TESTED — PENDENTE; não declarar PASS antes de executar os 22 casos sobre os ativos exatos. VERIFIED — pendente de readback dos dois arquivos. SYNCED — não declarado. N3 permanece NÃO PROMOVIDO.
+
+**Bloqueio de execução:** os impedimentos anteriores de DNS no executor local e ausência de contexto de navegador conectado permanecem. Não usar CI paga, hospedagem pública, serviço pago, upgrade ou integração para contornar o bloqueio.
+
+**Próximo passo:** recuperar os ativos da branch em executor Chromium/Playwright autorizado, executar o runner completo e registrar o resultado real por caso. Se a emulação não for suportada pela versão instalada do Playwright/Chromium, registrar BLOCKED/UNSUPPORTED, sem converter em PASS.
