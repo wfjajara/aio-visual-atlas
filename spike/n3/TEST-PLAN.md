@@ -225,3 +225,18 @@ O runner Python versionado foi ampliado de oito para 14 casos e inclui captura d
 **Limites que permanecem:** validação em Chromium desktop/headless; não substitui teste em Android físico, Safari/iOS, leitor de tela ou auditoria WCAG completa. A fixture atual só contém relações Confirmadas; não se criou relação Inferida sem proveniência. Protótipo continua local, sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
 
 **Estados:** IMPLEMENTED — runner de 14 casos já versionado; TESTED — runner versionado executado contra HTML com SHA exato; VERIFIED — SHA recalculado e resultado/arquivos lidos; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+
+## Ajuste de acessibilidade e reexecução — 26/11/2026
+
+A inspeção da árvore de acessibilidade do Chromium identificou que os nomes acessíveis dos botões de relação apresentavam o estado técnico em inglês (`confirmed`) e não incluíam explicitamente o tipo de vínculo. Foi corrigido em ambos os artefatos de execução (`knowledge-map.js` e `knowledge-map-android.html`): os rótulos agora anunciam o destino, o vínculo e a classificação em português — “vínculo [descrição]; classificação confirmada/inferida”.
+
+**Teste adicional:** NAV-A11Y-001 — verifica que o nome acessível contém “vínculo” e “classificação confirmada”, e não contém o literal técnico “confirmed”.
+
+**Reexecução do runner versionado:** 15 PASS / 0 FAIL / 0 erros de página / 0 requisições externas; código de saída 0. O runner foi atualizado para 15 casos e executado contra o HTML revisado com identidade verificada.
+
+**Identidade do HTML revisado:** Git blob SHA-1 local recalculado `88dba4b456fd650abf79932aa0a69210634a0e43`, idêntico ao blob recuperado da branch. **Runner revisado:** blob SHA `f7fc7e04866b4b3a02b714344d175cd48e9ee969`. **JS revisado:** blob SHA `fadb8824a60555c4781d898331f36761bac3322f`.
+
+**Estados:** IMPLEMENTED — rótulos acessíveis localizados e runner ampliado; TESTED — 15 casos no HTML canônico revisado; VERIFIED — hashes locais e readback GitHub a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Limitações:** ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. A inspeção da árvore de acessibilidade foi realizada no Chromium, não em tecnologia assistiva. Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
