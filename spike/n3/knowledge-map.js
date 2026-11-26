@@ -37,7 +37,7 @@ let selected="ORG-AIO-001";
 const navigationHistory=[];let historyIndex=-1;let restoringHistory=false;
 function snapshot(){return {context:$("context").value,module:$("moduleSelect").value,type:$("typeFilter").value,search:$("search").value,selected};}
 function pushHistory(){if(restoringHistory)return;const s=snapshot();if(historyIndex>=0&&JSON.stringify(navigationHistory[historyIndex])===JSON.stringify(s))return;navigationHistory.splice(historyIndex+1);navigationHistory.push(s);if(navigationHistory.length>50)navigationHistory.shift();historyIndex=navigationHistory.length-1;syncHistoryControls();}
-function syncHistoryControls(){$("historyBack").disabled=historyIndex<=0;$ ("historyForward").disabled=historyIndex<0||historyIndex>=navigationHistory.length-1;}
+function syncHistoryControls(){$("historyBack").disabled=historyIndex<=0;$("historyForward").disabled=historyIndex<0||historyIndex>=navigationHistory.length-1;}
 function restoreHistory(delta){const next=historyIndex+delta;if(next<0||next>=navigationHistory.length)return;historyIndex=next;const s=navigationHistory[historyIndex];restoringHistory=true;$("context").value=s.context;$("moduleSelect").value=s.module;$("typeFilter").value=s.type;$("search").value=s.search;selected=s.selected;render();restoringHistory=false;syncHistoryControls();}
 
 function activeEntities(){
