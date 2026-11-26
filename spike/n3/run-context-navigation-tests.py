@@ -252,7 +252,7 @@ async def main() -> int:
             state = await contrast_page.evaluate("""() => ({
                 active: matchMedia("(prefers-contrast: more)").matches,
                 relationBorderWidth: getComputedStyle(document.querySelector(".relation-link")).borderTopWidth,
-                nodeStrokeWidth: getComputedStyle(document.querySelector(".node rect")).strokeWidth
+                nodeStrokeWidth: Number.parseFloat(getComputedStyle(document.querySelector(".node rect")).strokeWidth)
             })""")
             assert state["active"], state
             assert state["relationBorderWidth"] == "2px", state
