@@ -394,3 +394,39 @@ A revisão do runner identificou que NAV-A11Y-003 verificava alvos mínimos de 4
 **Limite:** medições em viewports simulados de Chromium não substituem teste em Android físico, Safari/iOS ou tecnologia assistiva. Não declarar PASS antes da execução.
 
 **Estados:** IMPLEMENTED — caso NAV-ACCESS-003 adicionado; TESTED — PENDENTE; VERIFIED — readback dos novos arquivos pendente; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+
+## Reconciliação da suíte Node V3 com a suíte Python completa — 26/11/2026
+
+Esta nota preserva os registros históricos anteriores e esclarece o escopo dos executores atualmente versionados.
+
+### Matriz de cobertura reconciliada
+
+| Executor | Casos cobertos | Resultado comprovado nesta rodada |
+|---|---|---|
+| Node/Playwright — run-context-navigation-tests.mjs | NAV-DYN-001 a NAV-DYN-008 (8 casos) | 8 PASS / 0 FAIL, executados pelo CEO no Chromium local em worktree isolado V3, commit 38fcd6f0f77f375b277da7102c01124090603523. |
+| Python/Playwright — run-context-navigation-tests.py | 23 casos: NAV-DYN-001–008, NAV-EXT-001–006, NAV-A11Y-001–003, NAV-HIST-001–002, NAV-BUILD-001 e NAV-ACCESS-001–003 | PENDENTE de execução integral nesta rodada. |
+
+Os oito casos Node correspondem ao primeiro grupo NAV-DYN da suíte Python. Eles não cobrem os 15 casos adicionais dos grupos NAV-EXT, NAV-A11Y, NAV-HIST, NAV-BUILD e NAV-ACCESS. Portanto, o resultado V3 não pode ser apresentado como 23 PASS nem como aprovação integral do plano N3.
+
+### Fonte canônica e evidência
+
+- Runner Python de 23 casos: spike/n3/run-context-navigation-tests.py, blob SHA cba8d15a0ac65edfdba514cc9c01ab2ac53f6ff7.
+- Runner Node de 8 casos, com seletor .relation-link corrigido: spike/n3/run-context-navigation-tests.mjs, blob SHA 5a7e91add957e09a0a03f02806a6e6d0ce524d6a.
+- Plano reconciliado: spike/n3/TEST-PLAN.md.
+- Executor preparado para a suíte completa: spike/n3/EXECUTAR-SUITE-N3-23-CASOS-V4.cmd, criado no commit 338d0f944021c8e5dcdcb9aacf6d385163ab85df.
+
+### Próxima validação
+
+A V4 cria worktree separado, preserva as pastas V1–V3 e o repositório original, instala Playwright Python somente em .python-packages dentro da pasta isolada e executa o runner Python versionado contra o HTML autônomo, usando o Chromium local informado por CHROMIUM_PATH. Não baixa browser nem usa CI, serviço pago, deploy ou publicação. Se o Python 3 não estiver disponível pelo launcher py, o script interrompe sem instalar Python globalmente.
+
+### Estados
+
+- APPROVED: execução local e isolada de testes N3 dentro do escopo já autorizado.
+- IMPLEMENTED: executor V4 criado; esta matriz de cobertura adicionada ao plano.
+- TESTED: suíte Node de 8 casos — 8 PASS / 0 FAIL; suíte Python de 23 casos — ainda PENDENTE.
+- VERIFIED: readback GitHub dos runners e do plano necessário para esta reconciliação; readback da nova versão V4 pendente.
+- SYNCED: não declarado.
+- N3: NÃO PROMOVIDO.
+
+Os 15 casos adicionais não serão considerados aprovados por equivalência presumida. O resultado completo só será registrado após execução real e inspeção do resumo, erros de página e requisições externas.
