@@ -173,11 +173,11 @@ async def main() -> int:
         async def t18():
             await page.keyboard.press("Tab")
             focus = await page.evaluate("""() => ({
-                className: document.activeElement.className,
+                isSkipLink: document.activeElement.classList.contains("skip-link"),
                 outline: getComputedStyle(document.activeElement).outlineStyle,
                 width: getComputedStyle(document.activeElement).outlineWidth
             })""")
-            assert "skip-link" in focus["className"] and focus["outline"] == "solid" and focus["width"] == "2px", focus
+            assert focus["isSkipLink"] and focus["outline"] == "solid" and focus["width"] == "2px", focus
             await page.locator(".relation-link").first.focus()
             relation_focus = await page.evaluate("""() => ({
                 outline: getComputedStyle(document.activeElement).outlineStyle,
