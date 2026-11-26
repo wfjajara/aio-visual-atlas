@@ -133,3 +133,29 @@ Os casos acima descrevem o comportamento a validar. A implementação e sua cons
 **Próximo passo:** disponibilizar os arquivos da branch ao executor Chromium/Playwright por um caminho de teste autorizado, sem publicação/hosting externo; então executar os casos definidos acima e registrar evidências por caso. Manter N3 NÃO PROMOVIDO.
 
 **Limites preservados:** nenhum merge, deploy, publicação, integração, gasto, upgrade ou alteração no aplicativo principal Base44.
+
+
+## Executor automatizado preparado — 26/11/2026
+
+Foi adicionado o runner Playwright `spike/n3/run-context-navigation-tests.mjs`, com oito casos dinâmicos previstos:
+
+1. Abrir relação para capacidade transversal.
+2. Transição Global → Projeto.
+3. Limpeza de filtros incompatíveis.
+4. Histórico voltar/avançar.
+5. Contexto Módulo e retorno ao Global.
+6. Apresentação honesta dos estados disponíveis (fixture atual somente Confirmada).
+7. Foco e ativação por teclado.
+8. Viewport móvel, sem overflow horizontal global e com rolagem interna do mapa.
+
+**Execução prevista:** em ambiente que já possua Playwright instalado, na raiz do repositório:
+
+```bash
+node spike/n3/run-context-navigation-tests.mjs
+```
+
+Ou informar o caminho do HTML autônomo como primeiro argumento.
+
+**Estado:** runner criado e commitado; ainda NÃO EXECUTADO. A criação do executor não equivale a teste dinâmico. A ausência de fixture Inferida permanece registrada e o runner verifica que não se apresente uma relação inferida inexistente.
+
+**Limite:** não instalar dependências, iniciar Actions, consumir minutos de CI ou publicar o HTML para obter ambiente de execução sem confirmação explícita de que não haverá custo. N3 permanece NÃO PROMOVIDO.
