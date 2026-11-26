@@ -28,6 +28,7 @@ async def main() -> int:
     html = html_path.read_text(encoding="utf-8")
     results: list[tuple[str, str, str]] = []
     page_errors: list[str] = []
+    network_requests: list[str] = []
 
     async with async_playwright() as p:
         launch_args = {"headless": True}
@@ -38,6 +39,7 @@ async def main() -> int:
         page = await browser.new_page(viewport={"width": 1440, "height": 1000})
         page.set_default_timeout(5000)
         page.on("pageerror", lambda error: page_errors.append(str(error)))
+        page.on("request", lambda request: network_requests.append(request.url))
         # set_content avoids file:// restrictions in managed/isolated runners.
         await page.set_content(html, wait_until="domcontentloaded")
 
@@ -108,6 +110,45 @@ async def main() -> int:
             assert metrics["body"] <= metrics["viewport"], metrics
             assert metrics["graph"] > metrics["graphClient"], metrics
 
+        async def t9():
+            node = page.locator(".node").filter(has_text="AIO Digital Office").first
+            await node.focus()
+            await node.press("Space")
+            assert await page.locator("#detailTitle").inner_text() == "AIO Digital Office"
+
+        async def t10():
+            await page.locator("#clearSelection").click()
+            assert await page.locator("#detailTitle").inner_text() == "Nenhuma entidade selecionada"
+            assert await page.locator('.node[aria-pressed="true"]').count() == 0
+
+        async def t11():
+            await page.locator("#context").select_option("project")
+            await page.locator("#backGlobal").click()
+            assert await page.locator("#context").input_value() == "global"
+            assert await page.locator("#detailTitle").inner_text() == "AIO Digital Office"
+
+        async def t12():
+            await page.locator("#context").select_option("project")
+            await page.locator("#typeFilter").select_option("project")
+            await page.locator("#search").fill("Visual")
+            await page.locator("#reset").click()
+            assert await page.locator("#context").input_value() == "global"
+            assert await page.locator("#typeFilter").input_value() == "all"
+            assert await page.locator("#search").input_value() == ""
+
+        async def t13():
+            for width in (320, 360, 390, 600, 768, 1024, 1440):
+                await page.set_viewport_size({"width": width, "height": 900})
+                metrics = await page.evaluate("""() => ({
+                    body: document.body.scrollWidth,
+                    viewport: document.documentElement.clientWidth
+                })""")
+                assert metrics["body"] <= metrics["viewport"], (width, metrics)
+
+        async def t14():
+            # The prototype is explicitly local/offline; it must not request external resources.
+            assert not network_requests, network_requests
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -117,6 +158,12 @@ async def main() -> int:
             ("NAV-DYN-006: estados coerentes com fixture", t6),
             ("NAV-DYN-007: foco e teclado", t7),
             ("NAV-DYN-008: responsividade móvel", t8),
+            ("NAV-EXT-001: ativação de nó pela barra de espaço", t9),
+            ("NAV-EXT-002: limpar seleção e aria-pressed", t10),
+            ("NAV-EXT-003: botão Voltar ao Global", t11),
+            ("NAV-EXT-004: redefinir filtros e contexto", t12),
+            ("NAV-EXT-005: sete larguras sem overflow global", t13),
+            ("NAV-EXT-006: nenhuma requisição externa", t14),
         ]
         for name, action in tests:
             await check(name, action)
@@ -129,6 +176,9 @@ async def main() -> int:
 
     passed = sum(status == "PASS" for _, status, _ in results)
     failed = len(results) - passed
+    print(f"REQUISIÇÕES EXTERNAS: {len(network_requests)}")
+    for url in network_requests:
+        print(f"NETWORK REQUEST — {url}", file=sys.stderr)
     print(f"RESULTADO: {passed} PASS / {failed} FAIL / {len(page_errors)} ERROS DE PÁGINA")
     return 0 if failed == 0 and not page_errors else 1
 
