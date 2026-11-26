@@ -201,6 +201,28 @@ async def main() -> int:
             small = [c for c in controls if c["width"] < 44 or c["height"] < 44]
             assert not small, small
 
+        async def t20():
+            split_path = html_path.with_name("knowledge-map.html")
+            css_path = html_path.with_name("knowledge-map.css")
+            js_path = html_path.with_name("knowledge-map.js")
+            assert split_path.is_file() and css_path.is_file() and js_path.is_file()
+            split_html = split_path.read_text(encoding="utf-8")
+            css = css_path.read_text(encoding="utf-8")
+            js = js_path.read_text(encoding="utf-8")
+            assert '<nav class="history-controls" aria-label="Histórico de navegação">' in split_html
+            split_html = split_html.replace('<link rel="stylesheet" href="./knowledge-map.css">', "<style>" + css + "</style>")
+            split_html = split_html.replace('<script src="./knowledge-map.js" defer></script>', "")
+            split_html = split_html.replace("</body>", "<script>" + js + "</script></body>")
+            split_page = await browser.new_page(viewport={"width": 1280, "height": 900})
+            split_page.on("pageerror", lambda error: page_errors.append(str(error)))
+            split_page.on("request", lambda request: network_requests.append(request.url))
+            await split_page.set_content(split_html, wait_until="domcontentloaded")
+            assert await split_page.locator(".node").count() == 6
+            assert 'navigation "Histórico de navegação"' in await split_page.locator("body").aria_snapshot()
+            await split_page.locator(".relation-link").filter(has_text="contém capacidade transversal").first.click()
+            assert await split_page.locator("#detailTitle").inner_text() == "Inteligência Visual e Navegação"
+            await split_page.close()
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -221,6 +243,7 @@ async def main() -> int:
             ("NAV-HIST-002: seleção pode ser retomada após limpar", t17),
             ("NAV-A11Y-002: árvore acessível e foco visível", t18),
             ("NAV-A11Y-003: alvos interativos com pelo menos 44 px", t19),
+            ("NAV-BUILD-001: montagem e navegação da versão HTML/CSS/JS separada", t20),
         ]
         for name, action in tests:
             await check(name, action)
