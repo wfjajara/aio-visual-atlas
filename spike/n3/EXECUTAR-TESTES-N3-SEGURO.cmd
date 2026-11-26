@@ -50,29 +50,25 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist "%REPO%\node_modules\playwright" (
-  echo.
-  echo ERRO: dependencia Playwright nao encontrada em "%REPO%\node_modules".
-  echo A pasta original foi preservada e a area isolada ficou em:
-  echo %TESTDIR%
-  echo Nao foi instalado nada nem alterado o projeto.
+echo.
+echo [4/5] Preparando Playwright somente na area isolada...
+cd /d "%TESTDIR%"
+where npm >nul 2>nul
+if errorlevel 1 (
+  echo ERRO: npm nao encontrado. Instale Node.js/npm ou informe o responsavel tecnico.
   pause
   exit /b 1
 )
-
-echo.
-echo [4/5] Compartilhando dependencias sem copiar nem modificar o projeto...
-mklink /J "%TESTDIR%\node_modules" "%REPO%\node_modules"
+npm install --no-save --no-package-lock playwright
 if errorlevel 1 (
-  echo ERRO ao preparar acesso as dependencias.
-  echo A pasta original foi preservada.
+  echo ERRO: nao foi possivel instalar a dependencia Playwright.
+  echo Nenhum arquivo da pasta original foi alterado.
   pause
   exit /b 1
 )
 
 echo.
 echo [5/5] Executando os oito testes com Chrome for Testing...
-cd /d "%TESTDIR%"
 set "AIO_CHROMIUM_EXECUTABLE_PATH=%CHROME%"
 node "spike\n3\run-context-navigation-tests.mjs" "spike\n3\knowledge-map-android.html"
 set "TEST_EXIT=%ERRORLEVEL%"
@@ -80,14 +76,14 @@ set "TEST_EXIT=%ERRORLEVEL%"
 echo.
 echo ================================================
 if "%TEST_EXIT%"=="0" (
-  echo RESULTADO: 8 testes concluidos sem falha reportada.
+  echo RESULTADO: runner concluiu sem falhas reportadas.
 ) else (
   echo RESULTADO: runner retornou codigo %TEST_EXIT%.
 )
 echo.
 echo Alteracoes da pasta original nao foram modificadas.
 echo Nenhum commit, push ou deploy foi realizado.
-echo A area isolada foi mantida para preservar evidencias:
+echo Area isolada preservada para auditoria:
 echo %TESTDIR%
 pause
 exit /b %TEST_EXIT%
