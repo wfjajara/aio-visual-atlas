@@ -72,6 +72,6 @@ $("moduleSelect").addEventListener("change",()=>{selected=$("moduleSelect").valu
 $("typeFilter").addEventListener("change",()=>{render();pushHistory()});$("search").addEventListener("input",()=>{render();pushHistory()});
 $("reset").addEventListener("click",()=>{$("context").value="global";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render();navigationHistory.length=0;historyIndex=-1;pushHistory()});
 $("backGlobal").addEventListener("click",()=>{$("context").value="global";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render();pushHistory()});
-$("clearSelection").addEventListener("click",()=>{selected=null;renderDetails();document.querySelectorAll(".node").forEach(n=>n.classList.remove("selected"));pushHistory()});
+$("clearSelection").addEventListener("click",()=>{selected=null;renderDetails();document.querySelectorAll(".node").forEach(n=>{n.classList.remove("selected");n.setAttribute("aria-pressed","false")});pushHistory()});
 $("historyBack").addEventListener("click",()=>restoreHistory(-1));$("historyForward").addEventListener("click",()=>restoreHistory(1));
 render();pushHistory();
