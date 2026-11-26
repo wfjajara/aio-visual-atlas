@@ -2,8 +2,8 @@
 setlocal EnableExtensions
 title AIO Visual Atlas - Suite N3 - Recuperacao Python Isolada
 
-set "REPO=%USERPROFILE%\aio-visual-atlas"
 set "V5=%USERPROFILE%\aio-visual-atlas-n3-validation-v5"
+set "PYHTML=%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\html"
 set "BOOT=%TEMP%\AIO-Python-Overlay-313-AIO-Visual-Atlas"
 set "PKG=%V5%\.python-packages-retry-2"
 set "CHROMIUM=%USERPROFILE%\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe"
@@ -17,7 +17,7 @@ if /i not "%~1"=="__AIO_RUN" (
 echo AIO VISUAL ATLAS - SUITE N3 - RECUPERACAO PYTHON ISOLADA
 echo Log: %LOG%
 echo.
-> "%LOG%" echo AIO VISUAL ATLAS - RECUPERACAO PYTHON ISOLADA
+> "%LOG%" echo AIO VISUAL ATLAS - SUITE N3 - RECUPERACAO PYTHON ISOLADA
 >> "%LOG%" echo Data: %DATE% %TIME%
 
 if not exist "%V5%\spike\n3\run-context-navigation-tests.py" (
@@ -30,33 +30,39 @@ if not exist "%CHROMIUM%" (
   >> "%LOG%" echo ERRO: Chromium nao encontrado.
   goto :END
 )
-
-if not exist "%BOOT%\html\entities.py" (
-  echo [1/5] Preparando modulo padrao ausente em overlay temporario...
-  mkdir "%BOOT%\html" 2>nul
-  curl.exe -fL "https://raw.githubusercontent.com/python/cpython/v3.13.3/Lib/html/entities.py" -o "%BOOT%\html\entities.py" >> "%LOG%" 2>&1
-  if errorlevel 1 (
-    echo ERRO: nao foi possivel obter entities.py da distribuicao oficial CPython.
-    >> "%LOG%" echo ERRO: download oficial falhou.
-    goto :END
-  )
-)
-if not exist "%BOOT%\sitecustomize.py" (
-  > "%BOOT%\sitecustomize.py" echo import os
-  >> "%BOOT%\sitecustomize.py" echo import html
-  >> "%BOOT%\sitecustomize.py" echo _aio_html = os.path.join(os.path.dirname(__file__), "html")
-  >> "%BOOT%\sitecustomize.py" echo if _aio_html not in html.__path__:
-  >> "%BOOT%\sitecustomize.py" echo     html.__path__.append(_aio_html)
-)
-
-set "PYTHONPATH=%BOOT%"
-echo [2/5] Validando correcao isolada e pip...
-py -3.13 -c "import html.entities, pip; print('HTML_ENTITIES_OK:', len(html.entities.html5)); print('PIP_OK:', pip.__file__)" >> "%LOG%" 2>&1
-if errorlevel 1 (
-  echo ERRO: validacao do modulo/pip falhou. Consulte o log.
-  >> "%LOG%" echo ERRO: validacao do modulo/pip falhou.
+if not exist "%PYHTML%\__init__.py" (
+  echo ERRO: pacote html original do Python 3.13 nao encontrado.
+  >> "%LOG%" echo ERRO: pacote html original ausente.
   goto :END
 )
+if not exist "%PYHTML%\parser.py" (
+  echo ERRO: parser.py ausente na biblioteca padrao Python 3.13.
+  >> "%LOG%" echo ERRO: parser.py ausente.
+  goto :END
+)
+
+echo [1/5] Preparando pacote html isolado...
+if not exist "%BOOT%\html" mkdir "%BOOT%\html"
+copy /y "%PYHTML%\__init__.py" "%BOOT%\html\__init__.py" >> "%LOG%" 2>&1
+if errorlevel 1 goto :COPY_ERROR
+copy /y "%PYHTML%\parser.py" "%BOOT%\html\parser.py" >> "%LOG%" 2>&1
+if errorlevel 1 goto :COPY_ERROR
+curl.exe -fL "https://raw.githubusercontent.com/python/cpython/v3.13.3/Lib/html/entities.py" -o "%BOOT%\html\entities.py" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo ERRO: download oficial de entities.py falhou.
+  >> "%LOG%" echo ERRO: download oficial de entities.py falhou.
+  goto :END
+)
+
+echo [2/5] Validando html.entities e pip...
+set "PYTHONPATH=%BOOT%"
+py -3.13 -c "import html.entities, pip; print('HTML_PACKAGE:', html.__file__); print('HTML_ENTITIES_OK:', len(html.entities.html5)); print('PIP_OK:', pip.__file__)" >> "%LOG%" 2>&1
+if errorlevel 1 (
+  echo ERRO: validacao isolada do Python falhou.
+  >> "%LOG%" echo ERRO: validacao isolada do Python falhou.
+  goto :END
+)
+
 echo [3/5] Instalando Playwright somente na worktree V5...
 py -3.13 -m pip install --disable-pip-version-check --target "%PKG%" playwright >> "%LOG%" 2>&1
 if errorlevel 1 (
@@ -79,6 +85,11 @@ if "%TEST_EXIT%"=="0" (
 ) else (
   echo SUITE COM FALHAS OU ERRO. Envie o log completo.
 )
+goto :END
+
+:COPY_ERROR
+echo ERRO: nao foi possivel copiar os arquivos padrao para o overlay.
+>> "%LOG%" echo ERRO: copia dos arquivos padrao falhou.
 
 :END
 echo.
