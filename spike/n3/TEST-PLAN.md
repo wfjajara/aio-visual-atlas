@@ -381,3 +381,16 @@ Foi confirmado neste executor que `/usr/bin/chromium` e Playwright para Python e
 **Bloqueio refinado:** o navegador e Playwright locais estão disponíveis, mas o executor não resolve `github.com`/hosts de conteúdo GitHub; portanto, os arquivos privados exatos da branch ainda não podem ser transferidos para esse ambiente. O navegador conectado também permanece indisponível sem contexto de origem. Não contornar com CI paga, sandbox/serviço externo, publicação, upgrade ou integração não autorizada.
 
 **Próxima ação:** obter uma via autorizada e sem custo adicional para disponibilizar localmente os quatro artefatos exatos (HTML autônomo, HTML separado, CSS, JS e runner), então executar os 22 casos. Até lá, manter TESTED do protótipo como PENDENTE.
+
+
+## Verificação de alvos interativos em viewports móveis — 2026-11-26
+
+A revisão do runner identificou que NAV-A11Y-003 verificava alvos mínimos de 44 px somente no viewport desktop em que a página estava ao fim dos testes. Para evitar extrapolar essa evidência para dispositivos móveis, foi acrescentado:
+
+- **NAV-ACCESS-003:** mede botões, seletores, campos visíveis e nós interativos nos viewports de 320, 360, 390 e 600 px; qualquer alvo abaixo de 44 × 44 px reprova o caso. O viewport é restaurado para 1440 px ao final.
+
+**Runner:** atualizado na branch isolada; agora contém 23 casos. A alteração está IMPLEMENTED, mas o novo caso e os demais 22 casos permanecem aguardando execução dinâmica sobre os ativos exatos.
+
+**Limite:** medições em viewports simulados de Chromium não substituem teste em Android físico, Safari/iOS ou tecnologia assistiva. Não declarar PASS antes da execução.
+
+**Estados:** IMPLEMENTED — caso NAV-ACCESS-003 adicionado; TESTED — PENDENTE; VERIFIED — readback dos novos arquivos pendente; SYNCED — não declarado. N3 NÃO PROMOVIDO.
