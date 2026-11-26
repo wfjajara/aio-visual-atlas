@@ -194,7 +194,7 @@ async def main() -> int:
             await audit_page.close()
 
         async def t19():
-            controls = await page.locator("button:visible, select:visible, input:visible, .node").evaluate_all("""els => els.map(e => {
+            controls = await page.locator("button:visible, select:visible, input:visible, a:visible, .node").evaluate_all("""els => els.map(e => {
                 const r = e.getBoundingClientRect();
                 return {tag:e.tagName, id:e.id || e.getAttribute('aria-label') || '', width:r.width, height:r.height};
             })""")
@@ -263,7 +263,7 @@ async def main() -> int:
             mobile_sizes = []
             for width in (320, 360, 390, 600):
                 await page.set_viewport_size({"width": width, "height": 844})
-                controls = await page.locator("button:visible, select:visible, input:visible, .node").evaluate_all("""els => els.map(e => {
+                controls = await page.locator("button:visible, select:visible, input:visible, a:visible, .node").evaluate_all("""els => els.map(e => {
                     const r = e.getBoundingClientRect();
                     return {tag:e.tagName, id:e.id || e.getAttribute('aria-label') || '', width:r.width, height:r.height};
                 })""")
@@ -296,7 +296,7 @@ async def main() -> int:
             ("NAV-BUILD-001: montagem e navegação da versão HTML/CSS/JS separada", t20),
             ("NAV-ACCESS-001: protótipo completo em forced-colors", t21),
             ("NAV-ACCESS-002: protótipo completo em prefers-contrast more", t22),
-            ("NAV-ACCESS-003: alvos interativos mínimos em viewports móveis", t23),
+            ("NAV-ACCESS-003: alvos interativos mínimos em viewports móveis, incluindo links", t23),
         ]
         for name, action in tests:
             await check(name, action)
