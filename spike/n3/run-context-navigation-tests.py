@@ -149,6 +149,13 @@ async def main() -> int:
             # The prototype is explicitly local/offline; it must not request external resources.
             assert not network_requests, network_requests
 
+        async def t15():
+            await page.locator("#context").select_option("global")
+            relation_button = page.locator(".relation-link").first
+            accessible_name = await relation_button.get_attribute("aria-label")
+            assert "vínculo" in accessible_name and "classificação confirmada" in accessible_name, accessible_name
+            assert "confirmed" not in accessible_name, accessible_name
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -164,6 +171,7 @@ async def main() -> int:
             ("NAV-EXT-004: redefinir filtros e contexto", t12),
             ("NAV-EXT-005: sete larguras sem overflow global", t13),
             ("NAV-EXT-006: nenhuma requisição externa", t14),
+            ("NAV-A11Y-001: rótulo acessível em português com vínculo e classificação", t15),
         ]
         for name, action in tests:
             await check(name, action)
