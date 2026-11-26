@@ -11,7 +11,7 @@ set "CHROMIUM=%USERPROFILE%\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe"
 set "LOG=%TEMP%\AIO-Visual-Atlas-N3-PYTHON-RECOVERY.log"
 set "HELPER=%BOOT%\download-pypi-wheels.py"
 
-if /i "%~1"== "__AIO_RUN" goto RUN
+if /i "%~1"=="__AIO_RUN" goto RUN
 start "AIO Visual Atlas - Recuperacao Python" cmd /k ""%~f0" __AIO_RUN"
 exit /b
 
