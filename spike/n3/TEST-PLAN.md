@@ -446,3 +446,55 @@ A revisão estática identificou uma lacuna na cobertura de NAV-A11Y-003/NAV-ACC
 **Limite:** alteração IMPLEMENTED no repositório; os testes dinâmicos continuam pendentes até execução do runner sobre os ativos exatos. A inspeção estática desta correção não equivale a teste de browser.
 
 **Estados:** APPROVED — dentro do escopo de revisão/correção da branch isolada; IMPLEMENTED — CSS, HTML autônomo e runner atualizados; TESTED — PENDENTE de execução dinâmica; VERIFIED — readback dos três ativos e comparação HTML/CSS/runner pendentes nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+## Reexecução final da suíte completa N3 — 26/11/2026
+
+**Fonte do resultado:** confirmação do CEO após execução local do executor de recuperação na worktree V5. O runner corrigido foi aplicado à V5; o backup do arquivo anterior foi preservado ao lado do runner.
+
+**Correção coberta nesta execução:** NAV-ACCESS-002 agora interpreta a largura de borda SVG removendo a unidade CSS antes da conversão numérica (`Number.parseFloat`), evitando o erro anterior ao tentar converter diretamente o texto `3px` para `float`.
+
+### Resultado por caso
+
+| ID | Resultado |
+|---|---|
+| NAV-DYN-001 | PASS |
+| NAV-DYN-002 | PASS |
+| NAV-DYN-003 | PASS |
+| NAV-DYN-004 | PASS |
+| NAV-DYN-005 | PASS |
+| NAV-DYN-006 | PASS |
+| NAV-DYN-007 | PASS |
+| NAV-DYN-008 | PASS |
+| NAV-EXT-001 | PASS |
+| NAV-EXT-002 | PASS |
+| NAV-EXT-003 | PASS |
+| NAV-EXT-004 | PASS |
+| NAV-EXT-005 | PASS |
+| NAV-EXT-006 | PASS |
+| NAV-A11Y-001 | PASS |
+| NAV-A11Y-002 | PASS |
+| NAV-A11Y-003 | PASS |
+| NAV-HIST-001 | PASS |
+| NAV-HIST-002 | PASS |
+| NAV-BUILD-001 | PASS |
+| NAV-ACCESS-001 | PASS |
+| NAV-ACCESS-002 | PASS |
+| NAV-ACCESS-003 | PASS |
+
+**Resultado consolidado reportado:** 23 PASS / 0 FAIL / 0 erros de página / 0 requisições externas. A suíte terminou com sucesso.
+
+### Estados e limitações de evidência
+
+- **IMPLEMENTED:** correção do runner versionada na branch N3; commit `75ddb409d7dfb9561192c538a07238a82930fd67`; blob SHA do runner `34c3b7f061ede8a12d98173e23234c83f7eadafd`.
+- **TESTED:** execução local completa reportada pelo CEO: 23/23 PASS, sem falhas, erros de página ou requisições externas.
+- **VERIFIED:** o readback GitHub confirmou a versão corrigida do runner; aplicação na worktree V5 e preservação do backup foram reportadas pelo CEO. Não houve inspeção independente do filesystem local nesta atualização.
+- **SYNCED:** não declarado.
+- **N3:** o gate da suíte automatizada de 23 casos está aprovado. Isso não equivale a promoção institucional automática de N3, merge, publicação ou deploy.
+
+**Limites preservados:** Chromium/Playwright local e viewports simulados; não substitui teste em Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. O protótipo continua sem backend, autenticação efetiva, persistência, Source Systems, integração ou sincronização.
+
+### Retificação de estado
+
+Esta seção supersede as notas anteriores deste plano que marcavam a execução dos 23 casos como PENDENTE ou NAV-ACCESS-002 como FAIL. Os registros anteriores permanecem no histórico como diagnóstico da primeira execução e correção subsequente.
+
+**Próximo passo técnico:** consolidar a matriz de evidências e reconciliar os demais critérios de maturidade/promoção N3. Não realizar merge, promoção, publicação ou deploy sem a decisão institucional correspondente do CEO.
