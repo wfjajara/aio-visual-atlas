@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c2c">
-<meta name="description" content="Demonstração local do Mapa de Conhecimento N3 do Visual Atlas, com dados sintéticos.">
+<meta name="description" content="Demonstração local do Mapa de Conhecimento N3 do Visual Atlas, com dados documentais e fixtures sintéticas.">
 <title>Visual Atlas — Mapa de Conhecimento N3</title>
 <link rel="stylesheet" href="./knowledge-map.css">
 <script src="./knowledge-map.js" defer></script>
@@ -16,21 +16,22 @@
   <a class="back-link" href="../n2/index.html">← Voltar aos dez materiais</a>
 </header>
 <main id="main" class="wrap">
-  <div class="notice"><strong>DADOS DEMONSTRATIVOS · NÃO CONECTADO.</strong> Fixtures sintéticas baseadas apenas em decisões e referências documentais identificadas. Nenhum Source System é consultado. Este protótipo não comprova N3 implementado no aplicativo principal.</div>
+  <div class="notice"><strong>PROTÓTIPO LOCAL · SEM CONEXÕES.</strong> O catálogo de módulos reflete a estrutura institucional documentada. Descrições e relações adicionais são demonstrativas quando assim identificadas. Nenhum Source System é consultado; este protótipo não comprova N3 implementado no aplicativo principal.</div>
   <section class="intro">
-    <div><div class="eyebrow">AIO DIGITAL OFFICE / VISUAL ATLAS</div><h1>Mapa de Conhecimento</h1><p>Explore entidades, relações e contexto. Selecione um nó para consultar sua descrição, estado e proveniência.</p></div>
+    <div><div class="eyebrow">AIO DIGITAL OFFICE / VISUAL ATLAS</div><h1>Mapa de Conhecimento</h1><p>Explore entidades, relações e contexto. Selecione um nó para consultar sua descrição, estado e proveniência.</p><p id="contextSummary" class="muted">Contexto Global · estrutura do ecossistema</p></div>
     <span class="maturity">N3 · PROTÓTIPO LOCAL</span>
   </section>
   <section class="filters" aria-label="Filtros do mapa">
-    <label>Contexto<select id="context"><option value="global">Global — AIO Digital Office</option><option value="project">Projeto — Visual Atlas</option><option value="module">Módulo — sem fixture disponível</option></select></label>
-    <label>Tipo<select id="typeFilter"><option value="all">Todos os tipos</option><option value="organization">Organização</option><option value="capability">Capacidade</option><option value="project">Projeto / instância</option><option value="source">Fonte documental</option></select></label>
+    <label>Contexto<select id="context"><option value="global">Global — AIO Digital Office</option><option value="project">Projeto — Visual Atlas</option><option value="module">Módulo — AIO Digital Office</option></select></label>
+    <label id="moduleFilter" hidden>Módulo<select id="moduleSelect"><option value="all">Todos os módulos</option><option value="M01">M01 — Hub / Command & Orchestration</option><option value="M02">M02 — Second Brain</option><option value="M03">M03 — Agent Ecosystem</option><option value="M04">M04 — Digital Ops</option><option value="M05">M05 — Universal Product Factory</option><option value="M06">M06 — Security & Risk</option><option value="M07">M07 — Decision Intelligence</option><option value="M08">M08 — Integration & Tool Center</option><option value="M09">M09 — Business & Portfolio Management</option><option value="M10">M10 — Financial & Resource Intelligence</option><option value="M11">M11 — Product Lifecycle & Quality Management</option><option value="M12">M12 — Customer & Partner Experience</option><option value="M13">M13 — Growth & Market Intelligence</option><option value="M14">M14 — Innovation & Research</option></select></label>
+    <label>Tipo<select id="typeFilter"><option value="all">Todos os tipos</option><option value="organization">Organização</option><option value="capability">Capacidade</option><option value="project">Projeto / instância</option><option value="source">Fonte documental</option><option value="module">Módulo</option></select></label>
     <label class="search">Buscar<input id="search" type="search" placeholder="Nome, identificador ou descrição…" autocomplete="off"></label>
     <button id="reset" type="button">Limpar filtros</button>
   </section>
   <div class="layout">
     <section class="panel map-panel" aria-labelledby="map-heading">
       <div class="panel-heading"><h2 id="map-heading">Relações do conhecimento</h2><span id="count" class="muted">—</span></div>
-      <div class="graph-wrap"><svg id="graph" viewBox="0 0 760 500" role="img" aria-label="Mapa interativo de entidades e relações"></svg></div>
+      <div class="graph-wrap"><svg id="graph" viewBox="0 0 760 540" role="img" aria-label="Mapa interativo de entidades e relações"></svg></div>
       <div class="legend"><span><i class="dot confirmed"></i>Relação apoiada por registro/decisão</span><span><i class="dot inferred"></i>Relação inferida/hipótese</span></div>
     </section>
     <aside class="panel details" aria-live="polite">
