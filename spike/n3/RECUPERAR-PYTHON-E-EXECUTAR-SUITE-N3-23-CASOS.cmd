@@ -36,7 +36,7 @@ if errorlevel 1 goto DOWNLOAD_ERROR
 
 echo [2/5] Validando html.entities e pip...
 set "PYTHONPATH=%BOOT%"
-py -3.13 -c "import html.entities, pip; print('HTML_PACKAGE:', html.__file__); print('HTML_ENTITIES_OK:', len(html.entities.html5)); print('PIP_OK:', pip.__file__)" >> "%LOG%" 2>&1
+py -3.13 -c "import html.entities, pip" >> "%LOG%" 2>&1
 if errorlevel 1 goto VALIDATION_ERROR
 
 echo [3/5] Instalando Playwright somente na worktree V5...
