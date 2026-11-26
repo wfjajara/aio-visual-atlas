@@ -90,3 +90,29 @@ Verificações estáticas após correções:
 Resultado desta rodada de consistência estática: **12 PASS, 0 FAIL**.
 
 Limite: inspeção estática; não substitui teste com leitor de tela, auditoria automatizada WCAG, navegação real em Android físico ou novo teste dinâmico em navegador.
+
+
+## Navegação contextual por relações — 2026-11-26
+
+### Implementação nesta rodada
+
+- Relações exibidas no painel de detalhes agora são controles navegáveis, com rótulo acessível e destino explícito.
+- Ao navegar para uma entidade, o protótipo seleciona automaticamente o contexto adequado (Global, Projeto ou Módulo), limpa filtros incompatíveis e seleciona o destino.
+- A navegação registra o novo estado no histórico da sessão.
+- Relações mantêm sua classificação documental: Confirmada ou Inferida.
+- Os controles de relação têm alvo mínimo de 44px e foco visível.
+- O pacote HTML autônomo incorpora a mesma versão dos arquivos CSS e JavaScript separados.
+
+### Casos de verificação estática acrescentados
+
+- [ ] A entidade selecionada expõe relações como botões acessíveis.
+- [ ] Cada botão de relação navega para a entidade de destino correta.
+- [ ] Navegação entre Global, Projeto e Módulo ajusta o contexto sem perder o destino.
+- [ ] Filtros incompatíveis são limpos ao mudar de contexto.
+- [ ] A navegação contextual entra no histórico e pode ser revertida/avançada.
+- [ ] O estado Confirmada/Inferida é visível no painel.
+- [ ] HTML autônomo e ativos separados permanecem idênticos.
+
+### Limites
+
+Os casos acima descrevem o comportamento a validar. A implementação e sua consistência estática serão verificadas por inspeção de código e readback. Não declarar teste dinâmico, leitor de tela ou Android físico sem execução real.
