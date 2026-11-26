@@ -156,6 +156,20 @@ async def main() -> int:
             assert "vínculo" in accessible_name and "classificação confirmada" in accessible_name, accessible_name
             assert "confirmed" not in accessible_name, accessible_name
 
+        async def t16():
+            await relation("contém capacidade transversal")
+            assert "Inteligência Visual e Navegação" in await page.locator("#detailTitle").inner_text()
+            await page.locator("#clearSelection").click()
+            assert await page.locator("#detailTitle").inner_text() == "Nenhuma entidade selecionada"
+            await page.locator("#historyBack").click()
+            assert "Inteligência Visual e Navegação" in await page.locator("#detailTitle").inner_text()
+            await page.locator("#historyForward").click()
+            assert await page.locator("#detailTitle").inner_text() == "Nenhuma entidade selecionada"
+
+        async def t17():
+            await page.locator(".node").filter(has_text="AIO Digital Office").first.click()
+            assert await page.locator("#detailTitle").inner_text() == "AIO Digital Office"
+
         tests = [
             ("NAV-DYN-001: abrir relação transversal", t1),
             ("NAV-DYN-002: transição Global-Projeto", t2),
@@ -172,6 +186,8 @@ async def main() -> int:
             ("NAV-EXT-005: sete larguras sem overflow global", t13),
             ("NAV-EXT-006: nenhuma requisição externa", t14),
             ("NAV-A11Y-001: rótulo acessível em português com vínculo e classificação", t15),
+            ("NAV-HIST-001: histórico preserva seleção limpa", t16),
+            ("NAV-HIST-002: seleção pode ser retomada após limpar", t17),
         ]
         for name, action in tests:
             await check(name, action)
