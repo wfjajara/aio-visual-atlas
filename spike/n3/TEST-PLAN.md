@@ -27,6 +27,7 @@
 | NAV-012 | Responsividade | Testar 360px, 390px, tablet e desktop | Controles e painel utilizáveis sem sobreposição ou corte |
 | NAV-013 | Teclado | Navegar com Tab, Enter e Espaço nos nós | Foco visível e seleção por teclado |
 | NAV-014 | Integridade documental | Inspecionar IDs, fontes e ressalvas | Não apresentar relação inferida como confirmada nem fixture como integração real |
+| NAV-015 | Atalho para Global | Em Projeto ou Módulo, acionar Voltar ao Global; depois usar Anterior/Próximo | O retorno ao Global é registrado e pode ser percorrido pelo histórico |
 
 ## Registro de resultados
 Para cada caso: **PASS / FAIL / BLOCKED**, evidência (captura ou log), ambiente, data, observações e defeito relacionado.
