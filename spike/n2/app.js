@@ -15,57 +15,50 @@ const $ = id => document.getElementById(id);
 let activeIndex = 0;
 let view = "executive";
 let filtered = materials.map((_, index) => index);
+let searchQuery = "";
+function parseHash(){
+  const match = location.hash.match(/(?:^|[&#])material=(\d{1,2})/);
+  const v = location.hash.match(/(?:^|[&#])view=(executive|detailed)/);
+  if(match){const n=Number(match[1]);if(n>=1&&n<=materials.length)activeIndex=n-1;}
+  if(v)view=v[1];
+}
+function writeHash(){
+  const hash="#material="+String(activeIndex+1).padStart(2,"0")+"&view="+view;
+  if(location.hash!==hash)history.pushState(null,"",hash);
+}
 function renderNav(){
-  const nav = $("material-nav");
-  nav.replaceChildren();
-  filtered.forEach(index => {
-    const item = materials[index];
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "nav-item";
-    button.setAttribute("aria-current", index === activeIndex ? "page" : "false");
-    const number = document.createElement("span");
-    number.className = "nav-number";
-    number.textContent = String(index+1).padStart(2,"0");
-    const name = document.createElement("span");
-    name.className = "nav-name";
-    name.textContent = item.name;
-    button.append(number,name);
-    button.addEventListener("click",()=>{activeIndex=index;render();});
-    nav.append(button);
+  const nav=$("material-nav");nav.replaceChildren();
+  filtered.forEach(index=>{
+    const item=materials[index],button=document.createElement("button");
+    button.type="button";button.className="nav-item";button.setAttribute("aria-current",index===activeIndex?"page":"false");
+    const number=document.createElement("span");number.className="nav-number";number.textContent=String(index+1).padStart(2,"0");
+    const name=document.createElement("span");name.className="nav-name";name.textContent=item.name;
+    button.append(number,name);button.addEventListener("click",()=>selectMaterial(index));nav.append(button);
   });
-  $("count").textContent = filtered.length + (filtered.length===1 ? " item" : " itens");
+  $("count").textContent=filtered.length+(filtered.length===1?" item":" itens");
 }
 function render(){
-  const item = materials[activeIndex];
-  $("crumb").textContent = String(activeIndex+1).padStart(2,"0")+" · "+item.name;
-  $("eyebrow").textContent = "MATERIAL "+String(activeIndex+1).padStart(2,"0")+" / 10";
-  $("title").textContent = item.name;
-  $("summary").textContent = item.summary;
-  $("record-id").textContent = item.id;
-  $("state").textContent = "Exemplo ilustrativo";
-  $("detail-text").textContent = item.detail;
-  $("details").hidden = view !== "detailed";
-  $("position").textContent = String(activeIndex+1).padStart(2,"0")+" / 10";
+  const item=materials[activeIndex];
+  $("crumb").textContent=String(activeIndex+1).padStart(2,"0")+" · "+item.name;
+  $("eyebrow").textContent="MATERIAL "+String(activeIndex+1).padStart(2,"0")+" / 10";
+  $("title").textContent=item.name;$("summary").textContent=item.summary;
+  $("record-id").textContent=item.id;$("state").textContent="Exemplo ilustrativo";
+  $("detail-text").textContent=item.detail;$("details").hidden=view!=="detailed";
+  $("position").textContent=String(activeIndex+1).padStart(2,"0")+" / 10";
   document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===view)));
   renderNav();
 }
-function move(delta){
-  activeIndex=(activeIndex+delta+materials.length)%materials.length;
-  if(!filtered.includes(activeIndex)) filtered=materials.map((_,i)=>i);
-  $("search").value="";
-  render();
-}
-$("previous").addEventListener("click",()=>move(-1));
-$("next").addEventListener("click",()=>move(1));
-document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;render();}));
-$("search").addEventListener("input",event=>{
-  const query=event.target.value.trim().toLocaleLowerCase("pt-BR");
-  filtered=materials.map((item,index)=>({item,index})).filter(({item})=>(item.name+" "+item.summary).toLocaleLowerCase("pt-BR").includes(query)).map(({index})=>index);
-  if(filtered.length && !filtered.includes(activeIndex)) activeIndex=filtered[0];
+function selectMaterial(index){activeIndex=index;render();writeHash();}
+function move(delta){activeIndex=(activeIndex+delta+materials.length)%materials.length;searchQuery="";$("search").value="";filtered=materials.map((_,i)=>i);render();writeHash();}
+function applySearch(query){
+  searchQuery=query.trim().toLocaleLowerCase("pt-BR");
+  filtered=materials.map((item,index)=>({item,index})).filter(({item})=>(item.name+" "+item.summary+" "+item.detail).toLocaleLowerCase("pt-BR").includes(searchQuery)).map(({index})=>index);
   const nav=$("material-nav");
-  if(!filtered.length){nav.replaceChildren();const empty=document.createElement("p");empty.textContent="Nenhum material encontrado.";empty.className="sidebar-note";nav.append(empty);}
-  else render();
-  $("count").textContent=filtered.length+(filtered.length===1?" item":" itens");
-});
-render();
+  if(filtered.length){if(!filtered.includes(activeIndex))activeIndex=filtered[0];render();}
+  else {nav.replaceChildren();const empty=document.createElement("p");empty.textContent="Nenhum material encontrado.";empty.className="sidebar-note";nav.append(empty);$("count").textContent="0 itens";}
+}
+$("previous").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
+document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>{view=button.dataset.view;render();writeHash();}));
+$("search").addEventListener("input",event=>applySearch(event.target.value));
+window.addEventListener("popstate",()=>{parseHash();filtered=materials.map((_,i)=>i);searchQuery="";$("search").value="";render();});
+parseHash();render();
