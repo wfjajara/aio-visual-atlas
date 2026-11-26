@@ -2,10 +2,10 @@
 
 **Branch:** `spike/n3-knowledge-map-2026-11-26`  
 **Escopo:** `spike/n3/knowledge-map.html`  
-**Estado:** roteiro preparado; execução em navegador pendente.
+**Estado:** NAV-001–NAV-015 executados em Chromium headless/Playwright; todos aprovados nesta rodada, com limitação de teste em dispositivo físico.
 
 ## Pré-condições
-- Abrir o arquivo HTML por servidor estático local ou Pages de preview autorizado.
+- Recuperar HTML, CSS e JS da branch indicada; carregar o HTML no Chromium e injetar os arquivos CSS/JS recuperados.
 - Não conectar Source Systems nem inserir dados reais.
 - Registrar navegador, versão, viewport e data do teste.
 
@@ -41,3 +41,35 @@ Para cada caso: **PASS / FAIL / BLOCKED**, evidência (captura ou log), ambiente
 
 ## Limites atuais
 O protótipo usa dados locais demonstrativos. Não implementa autenticação, autorização efetiva, persistência, sincronização, consultas externas ou integração com o aplicativo principal. A conclusão deste roteiro não promove automaticamente a maturidade N3; a promoção depende de critérios e evidências documentados.
+
+
+## Execução registrada — 26/11/2026
+
+**Ambiente:** Chromium 144.0.7559.96 (Debian GNU/Linux 13), Playwright Python, execução headless. Os conteúdos HTML/CSS/JS foram recuperados diretamente da branch GitHub e carregados no contexto do navegador; o HTML foi inserido com `set_content` e os arquivos CSS/JS injetados como ativos locais. A navegação por `file://` e por servidor HTTP localhost foi bloqueada pelo ambiente; por isso, o teste cobre runtime/interação do conteúdo carregado, mas não valida a hospedagem/servidor de preview.
+
+**Viewports:** 360×800, 390×844, 768×1024 e 1440×1000.
+
+| ID | Resultado | Evidência / observação |
+|---|---|---|
+| NAV-001 | PASS | Inicialização Global; 6 entidades e organização selecionada. |
+| NAV-002 | PASS | Contexto Projeto; 5 entidades e Visual Atlas no resumo. |
+| NAV-003 | PASS | Contexto Módulo; 14 módulos e organização exibidos. |
+| NAV-004 | PASS | M08 selecionado; organização e M08; painel identifica M08. |
+| NAV-005 | PASS | M01–M14 selecionados individualmente; todos os módulos disponíveis em conjunto. |
+| NAV-006 | PASS | Filtro tipo Módulo retorna 14 entidades do tipo módulo. |
+| NAV-007 | PASS | Busca M10 retorna uma entidade correspondente. |
+| NAV-008 | PASS | Seleção atualiza descrição, relações, fonte e limites. |
+| NAV-009 | PASS | Histórico Anterior/Próximo restaura contexto e entidade selecionada. |
+| NAV-010 | PASS | Limpar seleção atualiza painel sem quebrar o mapa. |
+| NAV-011 | PASS | Limpar filtros retorna ao estado Global inicial. |
+| NAV-012 | PASS | Sem overflow horizontal do documento nos quatro viewports; mapa móvel com rolagem interna horizontal e indicação visual. |
+| NAV-013 | PASS | Foco visível e seleção de nós por Enter e Espaço. |
+| NAV-014 | PASS | Proveniência/limites presentes; M01 descreve AIO Hub como autoridade institucional, não orquestrador operacional; aviso de protótipo sem conexões visível. |
+| NAV-015 | PASS | Atalho Voltar ao Global registra histórico; Anterior/Próximo percorre Projeto e Global. |
+| RUNTIME | PASS | Nenhum erro de JavaScript em runtime ou erro de console. |
+
+**Resultado consolidado:** 16 verificações PASS (15 casos NAV + runtime), 0 FAIL.
+
+**Ajuste visual decorrente da inspeção:** o mapa em telas móveis passou a usar uma área de rolagem horizontal interna, mantendo a escala dos nós e textos; foi incluída a orientação “Deslize horizontalmente para explorar o mapa”. O documento não apresenta overflow horizontal global nos viewports testados.
+
+**Limitações remanescentes:** não houve teste em aparelho Android físico, Safari/iOS, leitor de tela ou tecnologia assistiva; os viewports móveis são simulações de Chromium. O ambiente de hospedagem/preview não foi validado. Os dados permanecem locais/demonstrativos, sem autenticação, backend, Source Systems, persistência, sincronização ou integração com o aplicativo principal. Estes resultados não promovem automaticamente a maturidade N3.
