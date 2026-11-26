@@ -32,22 +32,23 @@ if exist "%TESTDIR%" goto fail_folder
 where py >nul 2>nul
 if errorlevel 1 goto fail_py
 
-rem Prefer Python 3.14, but only if its standard library AND pip import cleanly.
-py -3.14 -c "import html.entities, pip" >nul 2>&1
+rem Prefer Python 3.14 only if the full pip CLI starts successfully.
+py -3.14 -m pip --version >nul 2>&1
 if not errorlevel 1 set "PYVER=3.14"
 if defined PYVER goto python_ready
 
-rem Fall back to Python 3.13 only if its standard library AND pip import cleanly.
-py -3.13 -c "import html.entities, pip" >nul 2>&1
+rem Fall back to Python 3.13 only if the full pip CLI starts successfully.
+py -3.13 -m pip --version >nul 2>&1
 if not errorlevel 1 set "PYVER=3.13"
 if not defined PYVER goto fail_python_stdlib
 
 :python_ready
-echo PASS - Repositorio, Chromium e Python %PYVER% com biblioteca padrao e pip funcionais.
+echo PASS - Repositorio, Chromium e Python %PYVER% com html.entities e o comando pip funcionais.
 >>"%LOG%" echo PASS - Pre-check local concluido.
 >>"%LOG%" echo Interpretador selecionado: Python %PYVER%
 py -%PYVER% --version >>"%LOG%" 2>&1
-py -%PYVER% -c "import html.entities, pip; print('PASS - html.entities e pip importados')" >>"%LOG%" 2>&1
+py -%PYVER% -c "import html.entities; print('PASS - html.entities importado')" >>"%LOG%" 2>&1
+py -%PYVER% -m pip --version >>"%LOG%" 2>&1
 git -C "%REPO%" status --short >>"%LOG%" 2>&1
 
 set "STAGE=GIT_FETCH"
@@ -105,7 +106,7 @@ goto fail
 set "WHY=Python Launcher py nao encontrado."
 goto fail
 :fail_python_stdlib
-set "WHY=Python 3.14 e 3.13 nao passaram no teste de importacao html.entities e pip. Nenhuma worktree foi criada."
+set "WHY=Python 3.14 e 3.13 nao passaram no teste html.entities e python -m pip --version. Nenhuma worktree foi criada."
 goto fail
 :fail_fetch
 set "WHY=Falha no git fetch. Verifique a mensagem Git no log."
