@@ -73,3 +73,20 @@ O protótipo usa dados locais demonstrativos. Não implementa autenticação, au
 **Ajuste visual decorrente da inspeção:** o mapa em telas móveis passou a usar uma área de rolagem horizontal interna, mantendo a escala dos nós e textos; foi incluída a orientação “Deslize horizontalmente para explorar o mapa”. O documento não apresenta overflow horizontal global nos viewports testados.
 
 **Limitações remanescentes:** não houve teste em aparelho Android físico, Safari/iOS, leitor de tela ou tecnologia assistiva; os viewports móveis são simulações de Chromium. O ambiente de hospedagem/preview não foi validado. Os dados permanecem locais/demonstrativos, sem autenticação, backend, Source Systems, persistência, sincronização ou integração com o aplicativo principal. Estes resultados não promovem automaticamente a maturidade N3.
+
+
+## Acessibilidade e consistência do pacote Android — 2026-11-26
+
+Verificações estáticas após correções:
+
+- [x] Região de histórico utiliza elemento semântico `nav`.
+- [x] Nós interativos expõem estado de seleção por `aria-pressed`.
+- [x] A ação Limpar seleção redefine `aria-pressed` para `false`.
+- [x] Alvos de controles comuns e botões de histórico têm dimensões mínimas declaradas de 44px.
+- [x] JavaScript incorporado no HTML autônomo coincide com `knowledge-map.js`.
+- [x] CSS incorporado no HTML autônomo coincide com `knowledge-map.css`.
+- [x] Catálogo M01–M14, limite do histórico, ausência de chamadas de rede e aviso de protótipo permanecem.
+
+Resultado desta rodada de consistência estática: **12 PASS, 0 FAIL**.
+
+Limite: inspeção estática; não substitui teste com leitor de tela, auditoria automatizada WCAG, navegação real em Android físico ou novo teste dinâmico em navegador.
