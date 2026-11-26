@@ -10,6 +10,7 @@ set "PKG=%V5%\.python-packages-ssl-recovery"
 set "CHROMIUM=%USERPROFILE%\chrome\win64-158.0.8127.88\chrome-win64\chrome.exe"
 set "LOG=%TEMP%\AIO-Visual-Atlas-N3-PYTHON-RECOVERY.log"
 set "HELPER=%BOOT%\download-pypi-wheels.py"
+set "HELPER_SOURCE=%USERPROFILE%\Downloads\download-pypi-wheels.py"
 
 if /i "%~1"=="__AIO_RUN" goto RUN
 start "AIO Visual Atlas - Recuperacao Python" cmd /k ""%~f0" __AIO_RUN"
@@ -43,8 +44,9 @@ py -3.13 -c "import html.entities, pip" >> "%LOG%" 2>&1
 if errorlevel 1 goto VALIDATION_ERROR
 
 echo [3/6] Baixando wheels oficiais do PyPI via curl...
-curl.exe -fL "https://raw.githubusercontent.com/wfjajara/aio-visual-atlas/spike/n3-knowledge-map-2026-11-26/spike/n3/download-pypi-wheels.py" -o "%HELPER%" >> "%LOG%" 2>&1
-if errorlevel 1 goto HELPER_DOWNLOAD_ERROR
+if not exist "%HELPER_SOURCE%" goto HELPER_MISSING
+copy /y "%HELPER_SOURCE%" "%HELPER%" >> "%LOG%" 2>&1
+if errorlevel 1 goto HELPER_COPY_ERROR
 py -3.13 "%HELPER%" "%WHEELS%" >> "%LOG%" 2>&1
 if errorlevel 1 goto WHEEL_DOWNLOAD_ERROR
 
@@ -100,9 +102,13 @@ goto END
 echo ERRO: validacao isolada de html.entities e pip falhou.
 >> "%LOG%" echo ERRO: validacao isolada falhou.
 goto END
-:HELPER_DOWNLOAD_ERROR
-echo ERRO: download do auxiliar de recuperacao falhou.
->> "%LOG%" echo ERRO: download do auxiliar falhou.
+:HELPER_MISSING
+echo ERRO: arquivo auxiliar nao encontrado em Downloads.
+>> "%LOG%" echo ERRO: auxiliar ausente em Downloads.
+goto END
+:HELPER_COPY_ERROR
+echo ERRO: copia do auxiliar para a pasta temporaria falhou.
+>> "%LOG%" echo ERRO: copia do auxiliar falhou.
 goto END
 :WHEEL_DOWNLOAD_ERROR
 echo ERRO: download de wheels oficiais falhou. Consulte o log.
