@@ -171,22 +171,27 @@ async def main() -> int:
             assert await page.locator("#detailTitle").inner_text() == "AIO Digital Office"
 
         async def t18():
-            await page.keyboard.press("Tab")
-            focus = await page.evaluate("""() => ({
+            audit_page = await browser.new_page(viewport={"width": 390, "height": 844})
+            audit_page.on("pageerror", lambda error: page_errors.append(str(error)))
+            audit_page.on("request", lambda request: network_requests.append(request.url))
+            await audit_page.set_content(html, wait_until="domcontentloaded")
+            await audit_page.keyboard.press("Tab")
+            focus = await audit_page.evaluate("""() => ({
                 isSkipLink: document.activeElement.classList.contains("skip-link"),
                 outline: getComputedStyle(document.activeElement).outlineStyle,
                 width: getComputedStyle(document.activeElement).outlineWidth
             })""")
             assert focus["isSkipLink"] and focus["outline"] == "solid" and focus["width"] == "2px", focus
-            await page.locator(".relation-link").first.focus()
-            relation_focus = await page.evaluate("""() => ({
+            await audit_page.locator(".relation-link").first.focus()
+            relation_focus = await audit_page.evaluate("""() => ({
                 outline: getComputedStyle(document.activeElement).outlineStyle,
                 width: getComputedStyle(document.activeElement).outlineWidth
             })""")
             assert relation_focus == {"outline": "solid", "width": "2px"}, relation_focus
-            snapshot = await page.locator("body").aria_snapshot()
+            snapshot = await audit_page.locator("body").aria_snapshot()
             for marker in ['combobox "Contexto"', 'combobox "Tipo"', 'searchbox "Buscar"', 'navigation "Histórico de navegação"', 'button "AIO Digital Office — abrir detalhes"']:
                 assert marker in snapshot, marker
+            await audit_page.close()
 
         async def t19():
             controls = await page.locator("button:visible, select:visible, input:visible, .node").evaluate_all("""els => els.map(e => {
