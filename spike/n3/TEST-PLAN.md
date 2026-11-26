@@ -159,3 +159,27 @@ Ou informar o caminho do HTML autônomo como primeiro argumento.
 **Estado:** runner criado e commitado; ainda NÃO EXECUTADO. A criação do executor não equivale a teste dinâmico. A ausência de fixture Inferida permanece registrada e o runner verifica que não se apresente uma relação inferida inexistente.
 
 **Limite:** não instalar dependências, iniciar Actions, consumir minutos de CI ou publicar o HTML para obter ambiente de execução sem confirmação explícita de que não haverá custo. N3 permanece NÃO PROMOVIDO.
+
+
+## Teste dinâmico exploratório — 26/11/2026
+
+**Ambiente:** Python Playwright 1.57.0; Chromium 144.0.7559.96 (Debian GNU/Linux 13); viewport desktop 1440×1000 e móvel 390×844.
+
+**Resultado da sessão:** 8 PASS / 0 FAIL / 0 erros de página.
+
+- NAV-DYN-001 — abrir relação para capacidade transversal: PASS.
+- NAV-DYN-002 — transição Global → Projeto: PASS.
+- NAV-DYN-003 — limpeza de filtros incompatíveis: PASS.
+- NAV-DYN-004 — histórico voltar/avançar: PASS.
+- NAV-DYN-005 — contexto Módulo e retorno ao Global: PASS.
+- NAV-DYN-006 — estados apresentados coerentes com fixture (somente Confirmada; nenhuma Inferida inventada): PASS.
+- NAV-DYN-007 — foco e ativação por teclado: PASS.
+- NAV-DYN-008 — viewport móvel, ausência de overflow global e rolagem interna: PASS.
+
+**Limite de evidência importante:** a sessão foi executada por `page.set_content` sobre uma cópia local reconstruída a partir do conteúdo HTML retornado pela leitura GitHub, porque a navegação `file://` é bloqueada pelo ambiente. O arquivo local não passou na comparação SHA-1 de blob contra o HTML canônico da branch (blob remoto conhecido: `397944a3f680c3205d84408d9792831174c4f412`; cópia local: `742b53e282d2d9665c6d7ca023b5ae109882d94f`). Portanto, os oito PASS são evidência dinâmica exploratória do comportamento reproduzido, **não** certificação do byte exato do artefato da branch.
+
+Foi adicionado também o runner Python `spike/n3/run-context-navigation-tests.py` para permitir repetição em ambiente com Playwright Python e Chromium. O runner versionado ainda não foi executado como arquivo independente nesta sessão. O runner Node anterior também permanece não executado.
+
+**Próxima validação necessária:** executar o runner Python sobre o HTML exato recuperado da branch e conferir seu SHA-1 de blob antes da execução. Manter os resultados exploratórios separados dos resultados do artefato canônico.
+
+**Estado de maturidade:** não promover N3. Sem fixture Inferida com proveniência; sem teste em Android físico, Safari/iOS, leitor de tela, integração, backend ou Source Systems.
