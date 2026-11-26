@@ -257,3 +257,20 @@ A revisão funcional encontrou um defeito: ao restaurar do histórico um estado 
 **Estados:** IMPLEMENTED — correção do histórico e dois novos testes; TESTED — 17 casos no HTML canônico; VERIFIED — SHA local conferido e readback GitHub a confirmar nesta atualização; SYNCED — não declarado. N3 NÃO PROMOVIDO.
 
 **Limites:** ainda sem Android físico, Safari/iOS, leitor de tela real ou auditoria WCAG completa. Protótipo sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
+
+
+## Auditoria de acessibilidade e regressão ampliada — 26/11/2026
+
+Foram acrescentados dois testes automatizados ao runner:
+- NAV-A11Y-002 — árvore de acessibilidade expõe rótulos de contexto, tipo, busca, histórico e nós; link de salto e botões de relação exibem foco visível de 2 px.
+- NAV-A11Y-003 — controles visíveis e nós interativos têm dimensões mínimas de 44 px.
+
+**Resultado da execução do runner versionado:** 19 PASS / 0 FAIL / 0 erros de página / 0 requisições externas; código de saída 0. O caso NAV-A11Y-002 foi isolado em uma página limpa para testar corretamente o primeiro foco de teclado, sem herdar o foco deixado por cenários anteriores.
+
+**Runner atualizado:** `spike/n3/run-context-navigation-tests.py`, blob SHA `849be7edebcedefcc12d0024bfdc1d45dc15b851`. HTML sob teste permaneceu no blob SHA `937ef659d81cad0288a58dd0db5b57b3f8429bd0`; JS em `c25da43bde3d2494da232185e69d8d22028dbe34`.
+
+**Achados:** foco visível verificado em link de salto e botão de relação; árvore de acessibilidade do Chromium expõe os controles/nós esperados; alvos interativos visíveis acima do mínimo de 44 px. Isto não equivale a auditoria WCAG completa nem a teste com leitor de tela.
+
+**Estados:** IMPLEMENTED — suíte ampliada para 19 casos; TESTED — 19 PASS no HTML canônico; VERIFIED — runner/HTML/JS recuperados e hashes conferidos; SYNCED — não declarado. N3 NÃO PROMOVIDO.
+
+**Limites:** sem Android físico, Safari/iOS, leitor de tela real ou axe/pa11y (não instalados; nenhuma instalação adicional foi feita). Sem backend, autenticação, persistência, Source Systems, integração ou sincronização.
