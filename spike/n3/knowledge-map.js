@@ -58,13 +58,23 @@ function render(){
  if(!visible.length)addSvg("text",{x:380,y:240,"text-anchor":"middle",fill:"#a9bad0","font-size":"14"},svg,"Nenhuma entidade corresponde aos filtros.");
  if(!ids.has(selected))selected=visible[0]?.id||null;renderDetails();
 }
+function navigateToEntity(id){
+ const target=[...baseEntities,...moduleEntities].find(x=>x.id===id);if(!target)return;
+ if(target.type==="module"){$("context").value="module";$("moduleSelect").value=target.moduleId}
+ else if(target.scope==="project"){$("context").value="project";$("moduleSelect").value="all"}
+ else{$("context").value="global";$("moduleSelect").value="all"}
+ $("typeFilter").value="all";$("search").value="";selected=id;render();pushHistory();
+ const node=[...document.querySelectorAll(".node")].find(n=>n.getAttribute("aria-label")===target.name+" — abrir detalhes");if(node)node.focus();
+}
 function select(id){selected=id;render();pushHistory()}
 function renderDetails(){
  const e=[...baseEntities,...moduleEntities].find(x=>x.id===selected);
  if(!e){$("detailTitle").textContent="Nenhuma entidade selecionada";$("badges").replaceChildren();$("description").textContent="Ajuste os filtros para explorar o mapa.";$("relations").replaceChildren();$("source").textContent="Nenhuma entidade selecionada.";$("limit").textContent="Dados documentais demonstrativos; nenhuma fonte externa foi consultada.";return}
  $("detailTitle").textContent=e.name;$("description").textContent=e.description;$("source").textContent=e.source;$("limit").textContent=e.limit;
  const badges=$("badges");badges.replaceChildren();[[e.type.toUpperCase(),"ok"],[e.state,""],[e.id,""]].forEach(([label,kind])=>{const span=document.createElement("span");span.className="pill "+kind;span.textContent=label;badges.append(span)});
- const list=$("relations");list.replaceChildren();const links=relations.filter(r=>r.from===e.id||r.to===e.id);if(!links.length){const li=document.createElement("li");li.textContent="Nenhuma relação mapeada neste recorte.";list.append(li)}else links.forEach(r=>{const other=[...baseEntities,...moduleEntities].find(x=>x.id===(r.from===e.id?r.to:r.from));if(!other)return;const li=document.createElement("li");li.textContent=(r.from===e.id?"→ ":"← ")+r.label+": "+other.name+" ["+r.status.toUpperCase()+"]";list.append(li)});
+ const list=$("relations");list.replaceChildren();const links=relations.filter(r=>r.from===e.id||r.to===e.id);
+ if(!links.length){const li=document.createElement("li");li.textContent="Nenhuma relação mapeada neste recorte.";list.append(li)}
+ else links.forEach(r=>{const other=[...baseEntities,...moduleEntities].find(x=>x.id===(r.from===e.id?r.to:r.from));if(!other)return;const li=document.createElement("li"),button=document.createElement("button");button.type="button";button.className="relation-link";button.textContent=(r.from===e.id?"→ ":"← ")+r.label+": "+other.name;button.setAttribute("aria-label","Navegar para "+other.name+"; relação "+r.status);button.addEventListener("click",()=>navigateToEntity(other.id));const status=document.createElement("span");status.className="relation-status "+(r.status==="confirmed"?"confirmed":"inferred");status.textContent=r.status==="confirmed"?"Confirmada":"Inferida";li.append(button,status);list.append(li)});
 }
 function selectContext(){const ctx=$("context").value;selected=ctx==="module"?"ORG-AIO-001":ctx==="project"?"PRJ-VAT-001":"ORG-AIO-001";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";render();pushHistory()}
 $("context").addEventListener("change",selectContext);
