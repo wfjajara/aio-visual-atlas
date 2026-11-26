@@ -34,6 +34,12 @@ const relations=[
 ];
 const $=id=>document.getElementById(id);
 let selected="ORG-AIO-001";
+const navigationHistory=[];let historyIndex=-1;let restoringHistory=false;
+function snapshot(){return {context:$("context").value,module:$("moduleSelect").value,type:$("typeFilter").value,search:$("search").value,selected};}
+function pushHistory(){if(restoringHistory)return;const s=snapshot();if(historyIndex>=0&&JSON.stringify(navigationHistory[historyIndex])===JSON.stringify(s))return;navigationHistory.splice(historyIndex+1);navigationHistory.push(s);if(navigationHistory.length>50)navigationHistory.shift();historyIndex=navigationHistory.length-1;syncHistoryControls();}
+function syncHistoryControls(){$("historyBack").disabled=historyIndex<=0;$ ("historyForward").disabled=historyIndex<0||historyIndex>=navigationHistory.length-1;}
+function restoreHistory(delta){const next=historyIndex+delta;if(next<0||next>=navigationHistory.length)return;historyIndex=next;const s=navigationHistory[historyIndex];restoringHistory=true;$("context").value=s.context;$("moduleSelect").value=s.module;$("typeFilter").value=s.type;$("search").value=s.search;selected=s.selected;render();restoringHistory=false;syncHistoryControls();}
+
 function activeEntities(){
  const ctx=$("context").value;
  if(ctx==="module"){const chosen=$("moduleSelect").value;return [baseEntities[0],...moduleEntities.filter(e=>chosen==="all"||e.moduleId===chosen)];}
@@ -52,7 +58,7 @@ function render(){
  if(!visible.length)addSvg("text",{x:380,y:240,"text-anchor":"middle",fill:"#a9bad0","font-size":"14"},svg,"Nenhuma entidade corresponde aos filtros.");
  if(!ids.has(selected))selected=visible[0]?.id||null;renderDetails();
 }
-function select(id){selected=id;render()}
+function select(id){selected=id;render();pushHistory()}
 function renderDetails(){
  const e=[...baseEntities,...moduleEntities].find(x=>x.id===selected);
  if(!e){$("detailTitle").textContent="Nenhuma entidade selecionada";$("badges").replaceChildren();$("description").textContent="Ajuste os filtros para explorar o mapa.";$("relations").replaceChildren();$("source").textContent="Nenhuma entidade selecionada.";$("limit").textContent="Dados documentais demonstrativos; nenhuma fonte externa foi consultada.";return}
@@ -60,11 +66,12 @@ function renderDetails(){
  const badges=$("badges");badges.replaceChildren();[[e.type.toUpperCase(),"ok"],[e.state,""],[e.id,""]].forEach(([label,kind])=>{const span=document.createElement("span");span.className="pill "+kind;span.textContent=label;badges.append(span)});
  const list=$("relations");list.replaceChildren();const links=relations.filter(r=>r.from===e.id||r.to===e.id);if(!links.length){const li=document.createElement("li");li.textContent="Nenhuma relação mapeada neste recorte.";list.append(li)}else links.forEach(r=>{const other=[...baseEntities,...moduleEntities].find(x=>x.id===(r.from===e.id?r.to:r.from));if(!other)return;const li=document.createElement("li");li.textContent=(r.from===e.id?"→ ":"← ")+r.label+": "+other.name+" ["+r.status.toUpperCase()+"]";list.append(li)});
 }
-function selectContext(){const ctx=$("context").value;selected=ctx==="module"?"ORG-AIO-001":ctx==="project"?"PRJ-VAT-001":"ORG-AIO-001";$("typeFilter").value="all";$("search").value="";render()}
+function selectContext(){const ctx=$("context").value;selected=ctx==="module"?"ORG-AIO-001":ctx==="project"?"PRJ-VAT-001":"ORG-AIO-001";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";render();pushHistory()}
 $("context").addEventListener("change",selectContext);
-$("moduleSelect").addEventListener("change",()=>{selected=$("moduleSelect").value==="all"?"ORG-AIO-001":"MOD-AIO-"+$("moduleSelect").value;render()});
-$("typeFilter").addEventListener("change",render);$("search").addEventListener("input",render);
-$("reset").addEventListener("click",()=>{$("context").value="global";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render()});
+$("moduleSelect").addEventListener("change",()=>{selected=$("moduleSelect").value==="all"?"ORG-AIO-001":"MOD-AIO-"+$("moduleSelect").value;render();pushHistory()});
+$("typeFilter").addEventListener("change",()=>{render();pushHistory()});$("search").addEventListener("input",()=>{render();pushHistory()});
+$("reset").addEventListener("click",()=>{$("context").value="global";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render();navigationHistory.length=0;historyIndex=-1;pushHistory()});
 $("backGlobal").addEventListener("click",()=>{$("context").value="global";$("moduleSelect").value="all";$("typeFilter").value="all";$("search").value="";selected="ORG-AIO-001";render()});
-$("clearSelection").addEventListener("click",()=>{selected=null;renderDetails();document.querySelectorAll(".node").forEach(n=>n.classList.remove("selected"))});
-render();
+$("clearSelection").addEventListener("click",()=>{selected=null;renderDetails();document.querySelectorAll(".node").forEach(n=>n.classList.remove("selected"));pushHistory()});
+$("historyBack").addEventListener("click",()=>restoreHistory(-1));$("historyForward").addEventListener("click",()=>restoreHistory(1));
+render();pushHistory();
