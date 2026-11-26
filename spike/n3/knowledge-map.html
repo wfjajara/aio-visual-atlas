@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<meta name="description" content="Demonstração local do Mapa de Conhecimento N3 do Visual Atlas, com dados sintéticos.">
+<title>Visual Atlas — Mapa de Conhecimento N3</title>
+<link rel="stylesheet" href="./knowledge-map.css">
+<script src="./knowledge-map.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">VA</span><div><strong>Visual Atlas</strong><small>Mapa de Conhecimento · N3 demonstrativo</small></div></div>
+  <a class="back-link" href="../n2/index.html">← Voltar aos dez materiais</a>
+</header>
+<main id="main" class="wrap">
+  <div class="notice"><strong>DADOS DEMONSTRATIVOS · NÃO CONECTADO.</strong> Fixtures sintéticas baseadas apenas em decisões e referências documentais identificadas. Nenhum Source System é consultado. Este protótipo não comprova N3 implementado no aplicativo principal.</div>
+  <section class="intro">
+    <div><div class="eyebrow">AIO DIGITAL OFFICE / VISUAL ATLAS</div><h1>Mapa de Conhecimento</h1><p>Explore entidades, relações e contexto. Selecione um nó para consultar sua descrição, estado e proveniência.</p></div>
+    <span class="maturity">N3 · PROTÓTIPO LOCAL</span>
+  </section>
+  <section class="filters" aria-label="Filtros do mapa">
+    <label>Contexto<select id="context"><option value="global">Global — AIO Digital Office</option><option value="project">Projeto — Visual Atlas</option><option value="module">Módulo — sem fixture disponível</option></select></label>
+    <label>Tipo<select id="typeFilter"><option value="all">Todos os tipos</option><option value="organization">Organização</option><option value="capability">Capacidade</option><option value="project">Projeto / instância</option><option value="source">Fonte documental</option></select></label>
+    <label class="search">Buscar<input id="search" type="search" placeholder="Nome, identificador ou descrição…" autocomplete="off"></label>
+    <button id="reset" type="button">Limpar filtros</button>
+  </section>
+  <div class="layout">
+    <section class="panel map-panel" aria-labelledby="map-heading">
+      <div class="panel-heading"><h2 id="map-heading">Relações do conhecimento</h2><span id="count" class="muted">—</span></div>
+      <div class="graph-wrap"><svg id="graph" viewBox="0 0 760 500" role="img" aria-label="Mapa interativo de entidades e relações"></svg></div>
+      <div class="legend"><span><i class="dot confirmed"></i>Relação apoiada por registro/decisão</span><span><i class="dot inferred"></i>Relação inferida/hipótese</span></div>
+    </section>
+    <aside class="panel details" aria-live="polite">
+      <div class="eyebrow">DETALHES DA ENTIDADE</div>
+      <h2 id="detailTitle">AIO Digital Office</h2>
+      <div id="badges"></div>
+      <section class="detail-section"><h3>Descrição</h3><p id="description"></p></section>
+      <section class="detail-section"><h3>Relações visíveis</h3><ul id="relations"></ul></section>
+      <section class="detail-section"><h3>Proveniência</h3><p id="source"></p></section>
+      <section class="detail-section"><h3>Limite de interpretação</h3><p id="limit"></p></section>
+      <div class="actions"><button id="backGlobal" class="primary" type="button">Voltar ao Global</button><button id="clearSelection" type="button">Limpar seleção</button></div>
+    </aside>
+  </div>
+  <footer>Visual Atlas · protótipo N3 local · sem backend, persistência, autenticação, integração ou sincronização</footer>
+</main>
+</body>
+</html>
