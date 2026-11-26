@@ -116,3 +116,20 @@ Limite: inspeção estática; não substitui teste com leitor de tela, auditoria
 ### Limites
 
 Os casos acima descrevem o comportamento a validar. A implementação e sua consistência estática serão verificadas por inspeção de código e readback. Não declarar teste dinâmico, leitor de tela ou Android físico sem execução real.
+
+
+## Tentativa de execução dinâmica da navegação contextual — 26/11/2026
+
+**Estado:** BLOCKED — nenhum caso dinâmico novo foi marcado como PASS.
+
+**Escopo tentado:** abrir relações no painel; navegar entre Global, Projeto e Módulo; confirmar limpeza de filtros; percorrer Anterior/Próximo; verificar rótulos Confirmada/Inferida; inspecionar teclado, foco e responsividade.
+
+**Ambiente:** Chromium e Playwright estão instalados no executor isolado, mas esse executor não consegue resolver/acessar GitHub pela rede. O navegador conectado também não está disponível nesta sessão porque não há contexto de navegador de origem conectado. Os arquivos foram lidos pelo conector GitHub, mas não foi possível transferi-los para o executor de navegador sem uma via de acesso autorizada.
+
+**Lacuna de cobertura identificada por inspeção do fixture:** todas as relações atualmente declaradas no array local usam `status: "confirmed"`. Portanto, não há fixture `inferred` para exercitar dinamicamente o rótulo e a apresentação “Inferida”. Não criar uma relação inferida artificial sem base documental; preparar fixture explicitamente demonstrativa somente se houver fundamento e identificação clara.
+
+**Resultado:** testes dinâmicos de navegação contextual permanecem PENDENTES/BLOCKED. As verificações estáticas anteriores (14 PASS, 0 FAIL) permanecem válidas apenas como inspeção estática e não foram convertidas em testes dinâmicos.
+
+**Próximo passo:** disponibilizar os arquivos da branch ao executor Chromium/Playwright por um caminho de teste autorizado, sem publicação/hosting externo; então executar os casos definidos acima e registrar evidências por caso. Manter N3 NÃO PROMOVIDO.
+
+**Limites preservados:** nenhum merge, deploy, publicação, integração, gasto, upgrade ou alteração no aplicativo principal Base44.
