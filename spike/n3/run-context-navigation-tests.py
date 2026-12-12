@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Dynamic browser checks for the Visual Atlas contextual-navigation prototype.
 
 Requirements: Python 3.10+, Playwright for Python, and a locally installed
@@ -252,7 +252,7 @@ async def main() -> int:
             state = await contrast_page.evaluate("""() => ({
                 active: matchMedia("(prefers-contrast: more)").matches,
                 relationBorderWidth: getComputedStyle(document.querySelector(".relation-link")).borderTopWidth,
-                nodeStrokeWidth: getComputedStyle(document.querySelector(".node rect")).strokeWidth
+                nodeStrokeWidth: Number.parseFloat(getComputedStyle(document.querySelector(".node rect")).strokeWidth)
             })""")
             assert state["active"], state
             assert state["relationBorderWidth"] == "2px", state
