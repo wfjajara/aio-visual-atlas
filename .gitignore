@@ -27,3 +27,9 @@ Thumbs.db
 .aiox-core/local/
 .claude/settings.local.json
 .aiox/install-log.txt
+
+# local recovery artifacts (not source)
+
+.python-packages-retry-2/
+.python-packages-ssl-recovery/
+spike/n3/*.before-access002-fix.bak
