@@ -21,7 +21,15 @@ Visual Atlas is the governed visual navigation and intelligence capability for e
 
 ## Current status
 
-Repository bootstrap only. Technical stack, physical architecture, runtime, persistence, identity implementation, integrations, and deployment remain subject to separate documented decisions and approvals.
+Repository bootstrap only. Technical stack, physical architecture, runtime, persistence, identity implementation, integrations, and deployment remain subject to separate documented decisions and approvals. There is no runnable product on `main` yet: the validated N2/N3 vanilla prototypes live on spike branches (see ADR-0001).
+
+## Contents and status links
+
+- [Docs index](docs/README.md) — map of this repo (docs-only `main`, spike branches, vendored runtime).
+- [Architecture](docs/architecture/ARCHITECTURE.md) — evaluated options (A/B/C) and phased plan; the original [technical proposal v0.1](docs/architecture/technical-architecture-proposal-v0.1.md) remains the decision-pending input.
+- [ADR-0001 — spike freeze and canonical demo decision](docs/architecture/adr-0001-spike-freeze-and-canonical-demo.md)
+- [Backlog](docs/operations/backlog.md) · [Verification](docs/operations/verification.md) · [Env baseline](docs/operations/env-baseline.md)
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security (reporting)](SECURITY.md)
 
 ## Canonical materials
 

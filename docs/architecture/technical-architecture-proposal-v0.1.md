@@ -64,3 +64,5 @@ This document alone does not create the folders or scaffold.
 Proceed with a small React + TypeScript + Vite local prototype using typed synthetic fixtures and no backend, connection, persistence or deployment. This is a recommendation only, not a decision.
 
 **Status:** PROPOSED; APPROVAL PENDING. IMPLEMENTED: no. TESTED: no. VERIFIED: file commit/readback pending. SYNCED: no.
+
+*Addendum 2026-12-12 (raio-x): commit `1cc10c8` is an ancestor of `main` — file VERIFIED/SYNCED at that commit; the remaining status (`PROPOSED; APPROVAL PENDING. IMPLEMENTED: no. TESTED: no.`) is unchanged and still accurate for `main`. See `adr-0001-spike-freeze-and-canonical-demo.md` and `../reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`.*

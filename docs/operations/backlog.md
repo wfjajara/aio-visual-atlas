@@ -5,15 +5,24 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 
 ## Daily inspection 2026-12-12 (repo-maintainer)
 
-- Inspected: branch `main` sync 0/0, working tree clean, sem stash/conflitos, `.env` nao rastreado, ultimo commit `8a4c99f`. Existe pasta `docs/` propria do produto (nao forcada a taxonomia generica neste ciclo).
+- Inspected: branch `main` sync 0/0, working tree clean, sem stash/conflitos, `.env` nao rastreado, ultimo commit `8a4c99f`. Existe pasta `docs/` propria do produto (nao forcada a taxonomia generica neste ciclo). (Snapshot da inspecao diaria; HEAD avancou para `18cc759` no mesmo dia e o estado atual esta na secao de revisao multi-lente abaixo.)
 - **MEDIA - estrutura P0/P1 ausente**: sem `docs/README.md` (indice padrao), `docs/operations/*` (alem deste arquivo), `CHANGELOG.md`, `LICENSE`, `.editorconfig`, `.nvmrc`, `scripts/verify.*` e workflow de CI. Estruturacao em onda propria, respeitando a arquitetura do produto, com aprovacao do CEO.
 - **BAIXA - worktree auxiliar**: worktree `spike/n3-validation-v5` (diretorio irmao fora de `orca/projects`) limpo e sincronizado 0/0. Apenas registrado; nenhuma acao tomada.
-- **ALTA (externa, herdada)**: alertas Dependabot em snapshot vendorizado `.aiox-core/health-dashboard` — tratar via upgrade do snapshot/bind validado.
+- **ALTA (externa, herdada)**: alertas Dependabot em manifests vendorizados — tratar via upgrade do snapshot/bind validado. (Escopo corrigido na revisao 2026-12-12: 64 alertas abertos no GitHub = 26 no lock `.aiox-core` + 38 no health-dashboard, incluindo 1 critical `cross-spawn` com PR #4 aberto; fila de 15 PRs dependabot.)
 
 ## Pendente
 
-- [ ] **MEDIA** Onda de estruturacao P0/P1/P2 conforme `repo-structure-standard.md`, adaptada a arquitetura do Visual Atlas (CEO agenda).
+- [x] **MEDIA** Onda de estruturacao P0/P1 adaptada (CEO autorizou 2026-12-12): docs index/operations/architecture + ADR-0001 de freeze, CHANGELOG, LICENSE proprietaria, .editorconfig/.nvmrc/.gitattributes, `scripts/verify.mjs` estrutural, `ci.yml`, `dependabot.yml`. Ver secao de revisao abaixo.
 - [ ] **BAIXA** Triar branches remotas spike/docs antigas com aprovacao explicita por branch.
+
+## Revisao multi-lente 2026-12-12 (raio-x)
+
+- Inventario/auditoria/revisao completos em `docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`; plano (Opcoes A/B/C, fases 0-3) em `docs/architecture/ARCHITECTURE.md`; freeze das spikes em `docs/architecture/adr-0001-spike-freeze-and-canonical-demo.md`.
+- **Discovery principal:** `main` nao tem produto executavel (bootstrap documental honesto); prototipos validados N2/N3 vanilla vivem em branches spike nao merged (3 variantes divergentes). Nenhum codigo de spike foi movido nesta onda — promocao gateada pela suite de 23 casos (Fase 1 do plano).
+- Corrigido: `.gitignore` de credenciais/Python, `.env.example` anotado como template de vendor (codigo proprio usa zero vars), gate estrutural `npm run verify` + `ci.yml`, Node 24 pinado (tooling), `dependabot.yml` agrupado, `.gitattributes`/`.editorconfig` (EOL de `.cmd` preservado), `core-config.yaml` Windows, README com links de status, footer da proposta com addendum datado, backlog com escopo Dependabot corrigido (64 alertas).
+- **Dependabot (externa):** 15 PRs abertos sobrepostos; fix nao-breaking do health-dashboard aplicado como commit proprio. Majors do runtime (glob14/tar8) e duplicados: triagem explicita pendente; critical `cross-spawn` = PR #4 prioritario.
+- **Decisoes CEO:** destino das branches spike (promover via Fase 1 x arquivar) e da variante `n3-prototype-work`; `.cmd` morto de `main` (deletar na dedupe ou corrigir p/ paths relativos); plano p/ protection/secret-scanning; canal de reporte em SECURITY.md; LICENSE (declarada proprietaria por padrao — decisao reversivel).
+- **Nunca na rotina:** deletar branches spike (worktree ativo `spike/n3-validation-v5` protegido); rodar o `.cmd` da `main` (paths hardcoded quebrados); editar vendor L1/L2.
 
 ## Baseline
 
