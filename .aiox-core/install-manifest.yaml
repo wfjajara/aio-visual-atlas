@@ -10,7 +10,7 @@
 version: 5.4.1
 generated_at: "2026-12-11T03:23:31.266Z"
 generator: scripts/generate-install-manifest.js
-file_count: 1182
+file_count: 1177
 files:
   - path: cli/commands/config/index.js
     hash: sha256:356d0cac24747a323fe52089a933d5e5583777cb1f07568e01e43ab0e2c3bcdc
@@ -4436,26 +4436,6 @@ files:
     hash: sha256:628a9e59d6f2fa9e36bb25526f665451e6028b535346ac4a598f42466073fd31
     type: script
     size: 3590
-  - path: scripts/diagnostics/health-dashboard/dist/assets/index-CAzIo_ei.css
-    hash: sha256:07fa5f6d6d74a8183343d2ce236484524487335dc24c85f7a782d716f691b77b
-    type: script
-    size: 20544
-  - path: scripts/diagnostics/health-dashboard/dist/assets/index-N1fY6Jak.js
-    hash: sha256:2411b588fdb0dfd2fd603dfa1f6243f590e06d6004c08183d8c3f5e26fba2fe1
-    type: script
-    size: 594499
-  - path: scripts/diagnostics/health-dashboard/dist/assets/index-N1fY6Jak.js.map
-    hash: sha256:9b917527ffce3663db39cdc49fc5692d60b45707d8cf7aa964b321a19fee98fd
-    type: script
-    size: 2520619
-  - path: scripts/diagnostics/health-dashboard/dist/favicon.svg
-    hash: sha256:80b16c17240e9f625b25572c7254d89fab1277905c02a6baf593b659cf8723f8
-    type: script
-    size: 473
-  - path: scripts/diagnostics/health-dashboard/dist/index.html
-    hash: sha256:becf29474dd73510fc1004877aedca6781e69b281210deb07cbd0e0948c98860
-    type: script
-    size: 471
   - path: scripts/diagnostics/health-dashboard/eslint.config.mjs
     hash: sha256:30d4d70e6e2146ff9612dc914ec70bbf4b3ad2cee1abe58a2d9528efeaab8e26
     type: script
