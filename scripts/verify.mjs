@@ -56,7 +56,12 @@ const livingDocs = [
   "docs/operations/aiox-runtime.md",
   "docs/architecture/ARCHITECTURE.md",
   "docs/architecture/adr-0001-spike-freeze-and-canonical-demo.md",
+  "CHANGELOG.md",
+  "docs/operations/spikes-disposition.md",
 ];
+// Dated evidence reports: strict UTF-8 decode only (content is frozen history;
+// mojibake/link guards apply to living docs above).
+const datedReports = ["docs/reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md"];
 const decoder = new TextDecoder("utf-8", { fatal: true });
 for (const rel of livingDocs) {
   const p = path.join(root, rel);
@@ -68,7 +73,31 @@ for (const rel of livingDocs) {
     text = null;
   }
   ok(`strict UTF-8 decode ${rel}`, text !== null);
-  if (text !== null) ok(`no lost-accent mojibake in ${rel}`, !/[A-Za-z]\?[a-z]/.test(text));
+  if (text !== null) {
+    const clean = text.replace(/https?:\/\/\S+/g, "");
+    ok(`no lost-accent mojibake in ${rel}`, !/[A-Za-z]\?[a-z]/.test(clean));
+    // internal markdown links must resolve (skip http/#anchor/mailto)
+    const broken = [];
+    for (const m of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
+      const link = m[1];
+      if (/^(https?:\/\/|#|mailto:)/.test(link)) continue;
+      const target = link.split("#")[0];
+      if (!target) continue;
+      if (!fs.existsSync(path.resolve(path.dirname(p), decodeURIComponent(target)))) broken.push(link);
+    }
+    ok(`internal links resolve in ${rel}`, broken.length === 0, broken.join(", "));
+  }
+}
+for (const rel of datedReports) {
+  const p = path.join(root, rel);
+  if (!fs.existsSync(p)) continue;
+  let decodes = true;
+  try {
+    decoder.decode(fs.readFileSync(p));
+  } catch {
+    decodes = false;
+  }
+  ok(`strict UTF-8 decode ${rel}`, decodes);
 }
 
 // 3) .env must exist only as an untracked local file, never in git

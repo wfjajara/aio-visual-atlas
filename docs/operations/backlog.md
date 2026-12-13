@@ -24,6 +24,13 @@ Criado pelo ciclo diario `repo-maintainer` em 2026-12-12 (correcao documental se
 - **Decisoes CEO:** destino das branches spike (promover via Fase 1 x arquivar) e da variante `n3-prototype-work`; `.cmd` morto de `main` (deletar na dedupe ou corrigir p/ paths relativos); plano p/ protection/secret-scanning; canal de reporte em SECURITY.md; LICENSE (declarada proprietaria por padrao — decisao reversivel).
 - **Nunca na rotina:** deletar branches spike (worktree ativo `spike/n3-validation-v5` protegido); rodar o `.cmd` da `main` (paths hardcoded quebrados); editar vendor L1/L2.
 
+## Revisao de arquitetura 2026-12-13 (registrado, aplicar em ciclo proprio)
+
+- **VA-5 (baixa)** Taxonomia ADR: ADR-0001 vive em `docs/architecture/` (sem `docs/adr/`), mas `ARCHITECTURE.md` diz que decisoes vao para "ADRs/`docs/reports/`". Decidir na promocao Fase 1: criar `docs/adr/` movendo com links, ou documentar a excecao no README.
+- **VA-6 (baixa)** Coerencia Node: `.nvmrc`=24, `engines>=20`, verify so checa existencia do `.nvmrc`. Assertir conteudo do `.nvmrc` (e piso do engines) no verify quando o pin for confirmado.
+- **VA-7 (baixa)** Tabela de SHAs das spikes triplicada (ADR-0001, README, ARCHITECTURE, spikes-disposition). ADR-0001 como fonte unica dos SHAs; demais so branch+status+link.
+- **VA-8 (baixa, junto da Fase 2)** Guard de path hardcoded: quando o `.cmd` morto for deletado, adicionar check no verify de que nenhum arquivo tracked em `scripts/`/`spike/` contem `C:\Users\` (hoje falharia contra o `.cmd` ainda tracked).
+
 ## Baseline
 
 - 2026-12-12: inspecao somente-leitura + este backlog. Nenhum teste/verify disponivel no repo; nenhuma logica de produto alterada.

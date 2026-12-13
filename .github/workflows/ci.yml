@@ -10,6 +10,14 @@ on:
       - "scripts/**"
       - "package.json"
       - ".github/workflows/ci.yml"
+      - ".github/dependabot.yml"
+      - ".nvmrc"
+      - ".editorconfig"
+      - "LICENSE"
+      - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".env.example"
       - "README.md"
   pull_request:
     branches:
@@ -19,6 +27,14 @@ on:
       - "scripts/**"
       - "package.json"
       - ".github/workflows/ci.yml"
+      - ".github/dependabot.yml"
+      - ".nvmrc"
+      - ".editorconfig"
+      - "LICENSE"
+      - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - ".env.example"
       - "README.md"
 
 permissions:

@@ -9,6 +9,7 @@
 - [Verification (gate estrutural e cobertura)](operations/verification.md)
 - [Environment baseline](operations/env-baseline.md)
 - [AIOX runtime policy](operations/aiox-runtime.md)
+- [Disposicao das spikes (preservadas, sem merge/delete)](operations/spikes-disposition.md)
 
 ## Arquitetura
 - [Architecture](architecture/ARCHITECTURE.md) — o que o repo e, opcoes
