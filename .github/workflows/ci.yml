@@ -5,37 +5,9 @@ on:
   push:
     branches:
       - main
-    paths:
-      - "docs/**"
-      - "scripts/**"
-      - "package.json"
-      - ".github/workflows/ci.yml"
-      - ".github/dependabot.yml"
-      - ".nvmrc"
-      - ".editorconfig"
-      - "LICENSE"
-      - "CHANGELOG.md"
-      - "CONTRIBUTING.md"
-      - "SECURITY.md"
-      - ".env.example"
-      - "README.md"
   pull_request:
     branches:
       - main
-    paths:
-      - "docs/**"
-      - "scripts/**"
-      - "package.json"
-      - ".github/workflows/ci.yml"
-      - ".github/dependabot.yml"
-      - ".nvmrc"
-      - ".editorconfig"
-      - "LICENSE"
-      - "CHANGELOG.md"
-      - "CONTRIBUTING.md"
-      - "SECURITY.md"
-      - ".env.example"
-      - "README.md"
 
 permissions:
   contents: read
@@ -50,11 +22,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        # actions/checkout v7 pinned by SHA (Dependabot github-actions bumps)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        # actions/setup-node v7 pinned by SHA (Dependabot github-actions bumps)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: ".nvmrc"
       - name: Verify (structure + encoding guards)

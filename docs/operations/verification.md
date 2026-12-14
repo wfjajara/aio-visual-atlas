@@ -9,10 +9,18 @@ node scripts/verify.mjs     # equivalente direto
 
 ## O que o verify cobre
 
-- Arquivos obrigatorios do padrao P1 existem.
+- Arquivos obrigatorios do padrao P1/P2 existem (inclui
+  `docs/security/README.md` e `docs/reports/README.md` ou excecao declarada).
 - Docs vivas decodificam em UTF-8 estrito (sem BOM/mojibake) e sem o padrao
-  de acento perdido (`?` literal — classe de defeito vista em repos irmaos).
+  de acento perdido (`?` literal — classe de defeito vista em repos irmaos)
+  nem caractere de substituicao (U+FFFD).
 - `.env` nao rastreado pelo git.
+- `.nvmrc` pinado em Node 24 (pin de dev; `engines` e o piso `>=20`).
+- `docs/README.md` com os 3 links obrigatorios (backlog, verification,
+  SECURITY) e as 7 secoes do template P0 na ordem.
+- Sem ID de ADR duplicado; SHAs full (40 hex) somente no ADR-0001 (VA-7).
+- Sem path absoluto de usuario local em `scripts/`/`spike/` tracked
+  (excecao nomeada: `.cmd` morto conhecido, VA-8).
 
 ## O que o verify NAO cobre (honesto)
 
@@ -24,8 +32,10 @@ node scripts/verify.mjs     # equivalente direto
 - Comportamento de browser (viewport real Android/iOS, leitor de tela, WCAG):
   nao coberto em nenhum lugar hoje (apenas emulacao Chromium nas spikes).
 - Lado AIOX vendorizado: deps/health-dashboard sao escopo vendor (backlog).
-- CI remota: este repo nao tinha workflows ate esta onda; o `ci.yml` novo
-  roda so o gate estrutural. Nao reportar "CI verde" sem run executada.
+- CI remota: `ci.yml` roda so o gate estrutural, em qualquer push/PR para
+  `main` (sem filtro de paths desde 2026-12-13), actions pinadas por SHA.
+  Ultimo run verde citavel: `49171413981` (push `main@05a6688`,
+  2026-12-13). Nao reportar "CI verde" sem run id.
 
 ## Baseline registrada
 

@@ -13,9 +13,10 @@
   (mesmo padrao dos demais repos AIO).
 - **Verificacao:** `type .aiox-core\version.json` (Windows) / conferir
   `version` e `mode`.
-- **Deps do snapshot:** `.aiox-core` (26 alertas no GitHub) e
-  health-dashboard (38, incl. 1 critical `cross-spawn`) sao escopo vendor —
-  remediacao via upgrade do snapshot ou PRs Dependabot triados
-  (`dependabot.yml` agrupado criado nesta onda), nao edicao manual de lock
-  sem teste. Nao ha manifesto de produto na raiz: os unicos manifests sao
+- **Deps do snapshot:** 30 alertas Dependabot abertos no GitHub recontados
+  via API em 2026-12-13 (22 high, 8 medium, 0 critical), majoritariamente em
+  manifests vendorizados `.aiox-core/`/health-dashboard — escopo vendor:
+  remediacao via upgrade do snapshot no repo-fonte ou triagem registrada
+  no backlog, nao edicao manual de lock sem teste nem PR por copia.
+  Nao ha manifesto de produto na raiz: os unicos manifests sao
   vendorizados (o `package.json` raiz atual e so tooling do gate).

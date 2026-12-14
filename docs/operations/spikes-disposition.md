@@ -8,7 +8,11 @@ A `main` permanece bootstrap, sem produto executável (ver `README.md`: "There i
 
 ## Inventário verificado (2026-12-12, `git ls-remote`/rev-list)
 
-| Branch remota | HEAD | Data | Assunto | Commits à frente da `main` |
+> Os SHAs curtos abaixo sao o **snapshot observado em 2026-12-12** (nao-freeze).
+> A referencia congelada e o ADR-0001 (`docs/architecture/adr-0001-...md`),
+> fonte unica dos SHAs das spikes (VA-7).
+
+| Branch remota | HEAD observado 2026-12-12 (snapshot) | Data | Assunto | Commits à frente da `main` |
 |---|---|---|---|---|
 | `spike/n2-static-prototype-2026-11-25` | `50a182b` | 2026-11-26 | Fix N2 mobile navigation using native hash links | 7 |
 | `spike/n3-knowledge-map-2026-11-26` | `2c87740` | 2026-11-26 | docs(n3): reconcile Visual Atlas maturity evidence | 100 |

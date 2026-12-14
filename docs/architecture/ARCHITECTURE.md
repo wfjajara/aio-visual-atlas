@@ -2,7 +2,9 @@
 
 Documento vivo de arquitetura. A proposta original
 (`technical-architecture-proposal-v0.1.md`) segue como input decisao-pendente;
-decisoes datadas ficam em ADRs/`docs/reports/`.
+decisoes estruturais ficam em ADRs (`docs/architecture/adr-*.md`, fonte unica
+dos SHAs congelados — ver ADR-0001); evidencia datada de ciclos fica em
+`docs/reports/`.
 
 ## O que o repo e
 
@@ -19,9 +21,12 @@ prototipos, com separacao confirmado × inferido e proveniencia por item.
 | Peca | Onde | Estado |
 |---|---|---|
 | `main` | este repo | Bootstrap documental honesto: README de governanca, proposta v0.1 (decisao pendente), backlog. **Sem produto executavel, sem suite, sem CI ate esta onda.** |
-| Prototipo N2 | branch `spike/n2-static-prototype-2026-11-25` @ `50a182b...` | Vanilla estatico (10 materiais sinteticos, navegacao circular, busca, toggle); browser NOT TESTED no snapshot. |
-| Prototipo N3 | branch `spike/n3-knowledge-map-2026-11-26` @ `2c87740...` | Vanilla split + suite Python 23 casos (registro no TEST-PLAN) + harness Node 8 casos divergente + variante Android inline + 11 `.cmd`. |
-| Variante N3 single-file | branch `origin/n3-prototype-work` @ `9942d35...` | Terceira implementacao; delta-matrix pendente. |
+| Prototipo N2 | branch `spike/n2-static-prototype-2026-11-25` | Vanilla estatico (10 materiais sinteticos, navegacao circular, busca, toggle); browser NOT TESTED no snapshot. |
+| Prototipo N3 | branch `spike/n3-knowledge-map-2026-11-26` | Vanilla split + suite Python 23 casos (registro no TEST-PLAN) + harness Node 8 casos divergente + variante Android inline + 11 `.cmd`. |
+| Variante N3 single-file | branch `origin/n3-prototype-work` | Terceira implementacao; delta-matrix pendente. |
+
+SHAs congelados das tres branches: **somente** em
+[ADR-0001](adr-0001-spike-freeze-and-canonical-demo.md) (VA-7, fonte unica).
 | Worktree de validacao | branch `spike/n3-validation-v5` | **Ativo** — protegido de qualquer triage. |
 | `.cmd` em `main` | `spike/n3/EXECUTAR-SUITE-N3-23-CASOS-V5.cmd` | Morto: paths absolutos quebrados. |
 
